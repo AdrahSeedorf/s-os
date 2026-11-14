@@ -137,7 +137,60 @@ export const adrahFarms: Project = {
     updated: '2026-11-14',
   },
 
-  screenshots: [],
+  /**
+   * Captured against the demo farm — an invented flock on a scratch database,
+   * never the real one. The buyer names, phone numbers and figures are all
+   * generated, which is why these can be published at all.
+   */
+  screenshots: [
+    {
+      src: '/projects/adrah-farms/flock-ledger.png',
+      alt: 'Flock FLK-2026-01 at 61 weeks: 971 birds alive of 1,000 placed, labelled as the sum of every event on the ledger, with 2.9% cumulative loss broken into 13 died and 16 culled, and a form below for recording the next event.',
+      caption:
+        '971 birds alive is not a stored number. It is the signed sum of every placement, death, cull, sale and transfer ever recorded, which is why it cannot disagree with the flock’s own history.',
+      width: 1470,
+      height: 801,
+    },
+    {
+      src: '/projects/adrah-farms/flocks.png',
+      alt: 'The flocks list showing one active flock, FLK-2026-01, marked Laying in House A at Main Farm, with birds alive, age in weeks and day, number placed and cumulative loss.',
+      caption: 'Every flock on the farm, with the figures that decide whether it is doing well.',
+      width: 1470,
+      height: 746,
+    },
+    {
+      src: '/projects/adrah-farms/orders.png',
+      alt: 'The sales orders screen: 274 confirmed orders totalling GHS 379,424, listed by order number, buyer, contact, wanted date and value.',
+      caption:
+        'Sales from order through dispatch to payment. Confirmation is where the withdrawal gate runs, so a treated bird cannot be sold inside its withdrawal period.',
+      width: 1470,
+      height: 805,
+    },
+    {
+      src: '/projects/adrah-farms/money-in.png',
+      alt: 'The money-in screen showing GHS 313,897 received across 228 payments, a who-owes-what list giving each buyer’s agreed total, amount received and outstanding balance, and a form for recording a payment.',
+      caption:
+        'What each buyer agreed, what they have paid, and what is outstanding — every figure in whole pesewas, never a floating-point cedi.',
+      width: 1470,
+      height: 797,
+    },
+    {
+      src: '/projects/adrah-farms/costs.png',
+      alt: 'The costs screen listing monthly wage entries allocated to one flock, above a note explaining that feed and treatments are charged to a flock as they leave the store and do not belong on this screen.',
+      caption:
+        'Labour is the cost most often left out, and the one that makes a reared pullet look cheaper than it was. The screen says so rather than assuming the reader knows.',
+      width: 1470,
+      height: 778,
+    },
+    {
+      src: '/projects/adrah-farms/people.png',
+      alt: 'The people screen showing two accounts: an owner who signs in with email and password and sees costs and margins, and a worker who signs in with phone and PIN and records what happens on the farm.',
+      caption:
+        'Two sign-in paths for two situations — a password at a desk, a phone number and a six-digit PIN on a shared handset in a poultry house.',
+      width: 1470,
+      height: 740,
+    },
+  ],
   links: {
     github: 'https://github.com/AdrahSeedorf/farm',
   },
