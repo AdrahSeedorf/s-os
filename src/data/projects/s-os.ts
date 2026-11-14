@@ -112,13 +112,14 @@ export const sOs: Project = {
       'Milestone 14 — the dev-only Project Installer and its code generator',
       'Milestone 15 — accessibility and performance audit: contrast fixes, focus management, landmarks, and code-splitting every application',
       'Milestone 16 — synthesised sound design and the Settings application',
-      '406 tests, including an axe-core sweep of every screen and a contrast audit that composites translucent surfaces',
+      'The monitor bezel, the error pages as system dialogs, and a privacy page written from the code and pinned by a test that fails if any analytics or cookie write appears in the source',
+      '416 tests, including an axe-core sweep of every screen and a contrast audit that composites translucent surfaces',
     ],
     next: [
       'Milestone 17 — deployment',
-      'Capture screenshots and a demo recording for the project window',
+      'Capture screenshots for the project galleries',
     ],
-    updated: '2026-08-26',
+    updated: '2026-11-14',
   },
 
   screenshots: [],

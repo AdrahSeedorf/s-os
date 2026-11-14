@@ -9,7 +9,10 @@ import type { Project } from '@/types/content';
  * and self-directed.
  *
  * Written from the repository, not from memory: the commit count, the module
- * boundaries and the test totals are all read from the source. Publication is
+ * boundaries and the test totals are all read from the source. The commit
+ * figures are given two ways on purpose — 124 across all branches, 85 on main
+ * — because the all-branch count is the larger one and quoting it alone
+ * against the main-branch total would flatter the share. Publication is
  * still withheld — the work was delivered to a sponsor and is not his to
  * publish — so the entry describes it in detail and links to nothing. The
  * content-integrity test enforces that: a project with a publication note may
@@ -42,7 +45,7 @@ export const capstone: Project = {
     'A role-based web application replacing the legacy system, built in sprints against requirements that came from the client rather than from a specification. The process mattered as much as the software: requirements changed during the engagement and were renegotiated with the sponsor in review meetings rather than assumed. Every dashboard sits behind session-checked middleware that redirects on the wrong role, so an admin route is not merely hidden from a student — it is refused.',
 
   role:
-    'Team lead across a team of four — coordinated the work, organised and ran the client meetings, and built mainly the interface with some backend behind it. I owned the supervisor module and was the largest contributor to the repository, with 124 of its 348 commits.',
+    'Team lead across a team of four — coordinated the work, organised and ran the client meetings, and built mainly the interface with some backend behind it. I owned the supervisor module end to end. One of the repository’s three principal contributors: 124 commits across all branches, 85 of the 348 that reached main.',
 
   team: {
     size: 4,

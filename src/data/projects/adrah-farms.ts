@@ -4,16 +4,20 @@ import type { Project } from '@/types/content';
  * ADRAH Farms — the largest project here by a wide margin, including S-OS.
  *
  * Written from the repository rather than from its README: the README's own
- * status line still said Milestone 4 when the code had modules, routes and
- * tests for every milestone through 16 and the restore drill from 17. Where
- * the two disagreed, the code won.
+ * status line still says Milestone 4 when the code has modules, routes and
+ * tests for every milestone through 16 and most of 17. Where the two
+ * disagreed, the code won.
+ *
+ * Figures exclude `src/generated` — the Prisma client is 158,000 lines of
+ * machine-written code and counting it would roughly treble the total while
+ * saying nothing about the work.
  */
 export const adrahFarms: Project = {
   id: 'adrah-farms',
   displayName: 'ADRAH Farms',
   executable: 'AdrahFarms.exe',
   icon: 'adrah-farms',
-  version: '0.9.0',
+  version: '0.9.5',
   status: 'beta',
   category: 'full-stack',
   featured: true,
@@ -23,13 +27,13 @@ export const adrahFarms: Project = {
     'The operating system for a commercial layer poultry farm in Ghana — flocks, feed, health, costing, sales and the public website — built on an append-only ledger so every figure can be reproduced from first principles.',
 
   overview:
-    'ADRAH Farms runs a working poultry business end to end: sites and houses, flock placement and the population ledger, the daily record, rearing and weight sampling, feed and inventory, health programmes and withdrawal periods, flock costing, egg production, biosecurity, procurement, workforce, alerts, sales and dispatch, period reporting, and a public website derived from the farm’s own data. Roughly 65,000 lines of TypeScript across 384 files, a 59-model schema, and about 1,470 tests over the domain core.',
+    'ADRAH Farms runs a working poultry business end to end: sites and houses, flock placement and the population ledger, the daily record, rearing and weight sampling, feed and inventory, health programmes and withdrawal periods, flock costing, egg production, biosecurity, procurement, workforce, alerts, sales and dispatch, period reporting, and a public website derived from the farm’s own data. Roughly 80,000 lines of hand-written TypeScript across 392 files and 96 screens, a 59-model schema, and about 1,580 tests over the domain core.',
 
   problem:
     'Farm software usually stores the current bird count in a column that someone can edit. Within months that number disagrees with its own mortality history and its own sales records, and at that point nobody can say which is true — every report built on top of it is suspect. The same applies to stock on hand, and to money held as a floating-point number of cedis.',
 
   solution:
-    'Nothing that matters is stored as a mutable figure. Population and stock are the signed sum of an append-only event ledger, so the current number is always reproducible, and a correction is a new adjustment event carrying a reason code and an author rather than an edit to history. Money is whole pesewas throughout. Quantities carry their unit and refuse to cross dimensions. Authorisation is one server-side gate. All four rules are enforced by tests rather than by intention, which is the only version of an architectural rule that survives sixty-seven commits of new features.',
+    'Nothing that matters is stored as a mutable figure. Population and stock are the signed sum of an append-only event ledger, so the current number is always reproducible, and a correction is a new adjustment event carrying a reason code and an author rather than an edit to history. Money is whole pesewas throughout. Quantities carry their unit and refuse to cross dimensions. Authorisation is one server-side gate. All four rules are enforced by tests rather than by intention, which is the only version of an architectural rule that survives seventy-three commits of new features.',
 
   role: 'Sole designer and developer — data model, architecture, security model, implementation and testing.',
 
@@ -55,9 +59,13 @@ export const adrahFarms: Project = {
     'Health programmes with vaccination scheduling and withdrawal periods, where an unrecorded withdrawal is treated as unknown rather than as none',
     'Sales from order to dispatch to payment, with a withdrawal gate on confirmation so a treated bird cannot be sold inside its withdrawal period',
     'Flock costing down to cost per point-of-lay pullet, with exact apportioning across flocks',
-    'An alert engine with fourteen live rules and per-stage mortality thresholds, derived from the ledger rather than entered',
+    'An alert engine with fifteen live rules and per-stage mortality thresholds, derived from the ledger rather than entered',
     'A public website generated from the farm’s own data, with an enquiry inbox and an unanswered-enquiry alert',
+    'Navigation modelled as permission-scoped groups whose headings come from the species profile, tested for reachability rather than trusted to a component',
     'Period reports exportable as two CSVs — one row per figure, each naming where it came from',
+    'A demo farm that builds a flock’s entire eighteen-month history on a scratch database, and refuses to run anywhere real data already exists',
+    'A break-glass password reset for the one account with nobody above it, deliberately unable to create a user or grant a role',
+    'A performance budget for the public pages measured as gzipped first-load bytes, enforced as a failing command rather than written down as a promise',
     'A restore check that proves the backup restores into something usable, rather than assuming it does',
   ],
 
@@ -65,6 +73,30 @@ export const adrahFarms: Project = {
     'The domain core is deliberately unnamed: nothing in it says Flock, Chicken, House or Egg. The hierarchy is Organisation, Site, ProductionUnit, AnimalGroup, and a species profile supplies the words the interface shows, while a production-type profile decides which record types apply. Breed curves, healthy mortality rates and vaccination ages are configuration set on veterinary advice, never constants in code: the metrics module computes, it does not prescribe. One service is the only writer to the population ledger, and the ledger writers must prove who owns the row before touching it — which is what makes the derived-not-stored rule enforceable rather than aspirational.',
 
   challenges: [
+    {
+      challenge:
+        'A permission audit found two screens showing more than their role was documented to see. The worse one was a role the schema could not honour at all: `customer` promised a buyer "their own orders, nothing internal", but nothing linked a user to a customer, and order queries scoped by site alone. An owner who ticked that box to give a wholesale buyer a login would have handed them every competing buyer’s business name, contact and phone number.',
+      solution:
+        'The role was withdrawn from the grantable set rather than shipped, with the condition for its return written down in the code: it comes back when the link exists and the query requires it. A role that cannot keep its promise is worse than a role that does not exist. The second finding — a stock screen printing weighted cost and value to the storekeeper — was gated the same way every other cost figure already was.',
+    },
+    {
+      challenge:
+        'The withdrawal gate had a null that meant two opposite things. A clearing date of null meant both "no restriction" and "a restriction nobody recorded an end date for", and the gate read it as the first — so a flock treated with a product whose withdrawal box was left blank passed straight into saleable stock.',
+      solution:
+        'One function now answers the whole question, returning whether the sale is blocked, the date it clears if there is one, and the reason — so an unstated withdrawal is blocking with no clearing date rather than absent. The error type carries a nullable date on purpose, because the dangerous case is the one that never lifts on its own.',
+    },
+    {
+      challenge:
+        'With no birds yet, every screen was empty, and an empty dashboard is indistinguishable from a broken one.',
+      solution:
+        'A seeder that invents a flock’s entire history — placed, reared, brought into lay, sold from, paid for — while refusing to invent a breed’s standard, so every "vs standard" column still reads a dash until the breeder’s own table is pasted in. It found a defect in its first run that no unit test would ever have caught: the reorder alerts were firing on produce, telling the farm to order its own eggs from a supplier that is the birds. The arithmetic was right on every screen and the sentence was absurd.',
+    },
+    {
+      challenge:
+        'The navigation was a horizontally scrolling strip written when there were six destinations and never revisited at twenty-six. On a 1000-pixel window eleven of them sat past the right edge with no scrollbar to suggest they existed — including every money and admin screen. The farm’s owner concluded a feature had not been built when it had been finished months earlier.',
+      solution:
+        'Navigation became a tested data structure rather than markup: permission-scoped groups whose headings come from the species profile, resolving each permission once per render instead of once per link. A test asserts every destination a role holds is reachable, which is the property that had quietly stopped being true. Hiding a link is still only a courtesy — every screen re-checks its own permission.',
+    },
     {
       challenge:
         'Auth.js requires JWT sessions when using a credentials provider. A signed token cannot be deleted server-side the way a session row can, so a deactivated user would keep working until their token expired.',
@@ -77,22 +109,13 @@ export const adrahFarms: Project = {
       solution:
         'Allocation functions distribute an amount so that the parts always sum exactly to the original, with the remainder assigned deterministically. Money is integer pesewas everywhere, and there is no path in the codebase where a monetary value is a float.',
     },
-    {
-      challenge:
-        'A backup nobody has restored is not a backup. Most systems discover this on the day it matters.',
-      solution:
-        'A restore check that takes the backup, restores it, and asserts the result is a working database with the figures still derivable from the ledger. Proving the recovery path is the only part of a backup strategy that is actually a strategy.',
-    },
-    {
-      challenge:
-        'A farm system that is only usable on a good connection is not usable on a farm, and hiding a navigation link is not access control.',
-      solution:
-        'Authorisation lives in one function called by every server action and route handler before it touches data, and it throws — so a forgotten conditional cannot leak access. Farm staff sign in with a phone number and a PIN, because that is what works on a shared device with gloves on.',
-    },
   ],
 
   lessons: [
-    'Deriving a figure instead of storing it costs a little performance and buys the ability to answer "why is this number what it is" forever. Sixty-seven commits later, that decision has not needed revisiting once.',
+    'Deriving a figure instead of storing it costs a little performance and buys the ability to answer "why is this number what it is" forever. Seventy-three commits later, that decision has not needed revisiting once.',
+    'A null that means two opposite things is not a modelling shortcut, it is a bug waiting for the branch that reads it the wrong way. Both meanings have to be representable before either is safe.',
+    'Software can be arithmetically correct and still say something absurd, and no unit test will tell you. Loading a realistic farm found in one afternoon what a year of green test runs had not.',
+    'A feature nobody can find has not been delivered. The owner was right to think it was missing.',
     'Writing the core without domain nouns felt like over-engineering until the second species was discussed, and then it was the reason that conversation was short.',
     'A rule enforced by a test is an architectural decision; a rule written in a README is a preference — and the README will drift first.',
   ],
@@ -101,16 +124,17 @@ export const adrahFarms: Project = {
     done: [
       'Milestones 0 to 4 — schema and domain core, authentication and RBAC, organisation and sites, flocks and the population ledger, the daily record',
       'Milestones 5 to 9 — rearing and weight sampling, feed and inventory, health programmes and withdrawal periods, flock costing, egg production',
-      'Milestones 10 to 13 — biosecurity, procurement, workforce with attendance and incidents, and the owner command centre with a fourteen-rule alert engine',
+      'Milestones 10 to 13 — biosecurity, procurement, workforce with attendance and incidents, and the owner command centre with a fifteen-rule alert engine',
       'Milestones 14 to 16 — the public website and enquiry inbox, sales from order to dispatch to payment, and period reporting with CSV export',
-      'Milestone 17 in progress — performance budget check and a restore drill that proves the backup restores into something usable',
-      'About 1,470 tests over the domain core: the ledger, money, units, metrics, RBAC, scoping and audit',
+      'Milestone 17 — performance budget check, restore drill, grouped navigation, break-glass password recovery, and a permission audit that withdrew one role and closed one cost leak',
+      'A demo farm that builds eighteen months of plausible history on a scratch database, for walking the software before the first chick arrives',
+      'About 1,580 tests over the domain core: the ledger, money, units, metrics, RBAC, scoping, navigation and audit',
     ],
     next: [
-      'Finish Milestone 17 — accessibility pass and a security review',
+      'Finish Milestone 17 — the accessibility pass, and the rest of the security review',
       'Milestone 18 — launch, ahead of the first flock',
     ],
-    updated: '2026-10-09',
+    updated: '2026-11-14',
   },
 
   screenshots: [],
