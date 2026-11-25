@@ -6,6 +6,7 @@ import { SOUNDS, SOUND_IDS } from '@/lib/audio/design';
 import { play, shutdown } from '@/lib/audio/engine';
 import { useSound } from '@/lib/audio/useSound';
 import { usePreferencesStore } from '@/stores/preferencesStore';
+import { useSystemStore } from '@/stores/systemStore';
 import { useReducedMotion } from '@/lib/hooks/useReducedMotion';
 import { AppScreen, AppSection } from './shared/AppLayout';
 
@@ -33,6 +34,12 @@ export function SettingsApp() {
   const setContrast = usePreferencesStore((state) => state.setContrast);
   const reset = usePreferencesStore((state) => state.reset);
 
+  // Audience lives in the session store, not in preferences: it is answered at
+  // the login screen on every visit, so persisting it for a year would mean a
+  // stale answer outranking the one just given.
+  const session = useSystemStore((state) => state.session);
+  const setSession = useSystemStore((state) => state.setSession);
+
   const sound = useSound();
   const systemPrefersReducedMotion = useReducedMotion();
 
@@ -56,9 +63,42 @@ export function SettingsApp() {
       <header className="flex flex-col gap-1">
         <h2 className="text-[16px] font-semibold">Settings</h2>
         <p className="text-muted text-[12px]">
-          Sound, motion and contrast. Saved in this browser; nothing leaves it.
+          Who you are here as, plus sound, motion and contrast. Saved in this browser; nothing
+          leaves it.
         </p>
       </header>
+
+      <AppSection title="Who you are here as">
+        <GlassPanel className="flex flex-col gap-3 p-4">
+          <p className="text-muted text-[11.5px] leading-relaxed">
+            This changes which icons start on the desktop and which tab a project opens on.
+            Nothing is hidden either way — every program stays in All Programs, File Explorer,
+            search and the terminal, whichever you pick.
+          </p>
+          <Choice
+            label="I'm here to hire"
+            description="The desktop holds the featured shortlist, and a project opens on Overview — what it is, and whether it worked."
+            selected={session === 'recruiter'}
+            onSelect={() => {
+              setSession('recruiter');
+              sound('toggle');
+            }}
+          />
+          <Choice
+            label="I'm here to look around"
+            description="The desktop holds everything worth opening, and a project opens on Engineering — the architecture and what went wrong."
+            selected={session !== 'recruiter'}
+            onSelect={() => {
+              setSession('guest');
+              sound('toggle');
+            }}
+          />
+          <p className="text-muted text-[11.5px] leading-relaxed">
+            Projects already open keep the tab you left them on. The change applies to the next
+            one you open.
+          </p>
+        </GlassPanel>
+      </AppSection>
 
       <AppSection title="Sound">
         <GlassPanel className="flex flex-col gap-4 p-4">

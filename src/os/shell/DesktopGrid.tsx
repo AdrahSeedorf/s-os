@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { ProgramIcon } from '@/components/icons';
 import { cn } from '@/lib/utils/cn';
+import { useSystemStore } from '@/stores/systemStore';
 import { useWindowStore } from '@/stores/windowStore';
 import { getDesktopItems, type DesktopItem } from './desktopItems';
 
@@ -18,11 +19,20 @@ import { getDesktopItems, type DesktopItem } from './desktopItems';
  * a keyboard visitor has to press Tab fourteen times to reach the taskbar.
  */
 export function DesktopGrid() {
-  const items = getDesktopItems();
+  const session = useSystemStore((state) => state.session);
+  const items = getDesktopItems(session ?? 'guest');
   const openApp = useWindowStore((state) => state.openApp);
 
-  const [selectedKey, setSelectedKey] = useState<string | null>(items[0]?.key ?? null);
+  const [storedKey, setSelectedKey] = useState<string | null>(items[0]?.key ?? null);
   const containerRef = useRef<HTMLUListElement>(null);
+
+  // Switching audience changes the icon set under the roving tabindex. If the
+  // anchor is no longer on the desktop the grid would have no tab stop at all
+  // and keyboard users would be unable to enter it, so it falls back to the
+  // first icon rather than holding a key that is gone.
+  const selectedKey = items.some((item) => item.key === storedKey)
+    ? storedKey
+    : (items[0]?.key ?? null);
 
   const open = (item: DesktopItem) => {
     openApp(item.appId, item.params ?? {});

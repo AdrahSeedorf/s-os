@@ -6,11 +6,19 @@ import { ProjectsApp } from './ProjectsApp';
 import { ProjectApp } from './ProjectApp';
 import { DemoViewerApp } from './DemoViewerApp';
 import { resetWindowStore, useWindowStore } from '@/stores/windowStore';
+import { resetSystemStore, useSystemStore } from '@/stores/systemStore';
 import { getProjects } from '@/lib/content';
 
 beforeEach(() => {
   resetWindowStore();
+  resetSystemStore();
 });
+
+/** Which tab a project opens on depends on who is looking, so any test that
+ *  cares about tabs has to say which audience it is testing. */
+function asAudience(session: 'guest' | 'recruiter'): void {
+  useSystemStore.setState({ session });
+}
 
 const noParams = { windowId: 'test', params: {} };
 
@@ -180,6 +188,7 @@ describe('Project application', () => {
 
   it('switches tabs', async () => {
     const user = userEvent.setup();
+    asAudience('recruiter');
     render(<ProjectApp windowId="test" params={{ projectId: 's-os' }} />);
 
     await user.click(screen.getByRole('tab', { name: 'Engineering' }));
@@ -191,6 +200,7 @@ describe('Project application', () => {
 
   it('moves between tabs with the arrow keys', async () => {
     const user = userEvent.setup();
+    asAudience('recruiter');
     render(<ProjectApp windowId="test" params={{ projectId: 's-os' }} />);
 
     screen.getByRole('tab', { name: 'Overview' }).focus();
@@ -200,6 +210,62 @@ describe('Project application', () => {
       'aria-selected',
       'true',
     );
+  });
+
+  it('opens on Overview for a recruiter — what it is, and whether it worked', () => {
+    asAudience('recruiter');
+    render(<ProjectApp windowId="test" params={{ projectId: 's-os' }} />);
+
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+  });
+
+  it('opens on Engineering for a guest — the architecture and what went wrong', () => {
+    asAudience('guest');
+    render(<ProjectApp windowId="test" params={{ projectId: 's-os' }} />);
+
+    expect(screen.getByRole('tab', { name: 'Engineering' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+  });
+
+  it('falls back to Overview for a guest when a project has no engineering yet', () => {
+    // Capstone's entry has architecture and challenges; a project without them
+    // has no Engineering tab at all, and landing a guest on a tab that is not
+    // rendered would leave the window blank.
+    asAudience('guest');
+    const bare = getProjects().find(
+      (project) => project.architecture === undefined && project.challenges.length === 0,
+    );
+    if (!bare) return;
+
+    render(<ProjectApp windowId="test" params={{ projectId: bare.id }} />);
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+  });
+
+  it('gives both audiences every tab, differing only in which is in front', () => {
+    asAudience('recruiter');
+    const { unmount } = render(<ProjectApp windowId="test" params={{ projectId: 's-os' }} />);
+    const forRecruiter = screen
+      .getAllByRole('tab')
+      .map((tab) => tab.textContent)
+      .sort();
+    unmount();
+
+    asAudience('guest');
+    render(<ProjectApp windowId="test" params={{ projectId: 's-os' }} />);
+    const forGuest = screen
+      .getAllByRole('tab')
+      .map((tab) => tab.textContent)
+      .sort();
+
+    expect(forGuest).toEqual(forRecruiter);
   });
 });
 

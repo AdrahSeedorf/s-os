@@ -14,6 +14,7 @@ import {
   type ProjectStatus,
 } from '@/types/content';
 import type { BadgeTone } from '@/components/ui';
+import { useSystemStore } from '@/stores/systemStore';
 import { useWindowStore } from '@/stores/windowStore';
 import type { AppProps } from '@/os/registry/applications';
 import { AppSection, EmptyState, ExternalAction, PropertyList } from './shared/AppLayout';
@@ -39,7 +40,19 @@ const STATUS_TONE: Record<ProjectStatus, BadgeTone> = {
  */
 export function ProjectApp({ params }: AppProps) {
   const project = getProjectById(params['projectId'] ?? '');
-  const [activeTab, setActiveTab] = useState('overview');
+  const session = useSystemStore((state) => state.session);
+
+  // Both audiences get every tab. They differ only in which one is already in
+  // front, because the first screenful is the only one some visitors read: a
+  // recruiter wants what it is and whether it worked, an engineer wants what
+  // went wrong. Computed once as the initial state rather than watched, so
+  // changing audience never yanks a tab out from under someone mid-read.
+  const [activeTab, setActiveTab] = useState(() =>
+    session !== 'recruiter' &&
+    (project?.architecture !== undefined || (project?.challenges.length ?? 0) > 0)
+      ? 'engineering'
+      : 'overview',
+  );
 
   if (!project) {
     return (

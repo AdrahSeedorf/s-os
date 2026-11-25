@@ -44,7 +44,7 @@ describe('session lifecycle', () => {
   it('restarts into a shortened boot rather than the full sequence', () => {
     state().powerOn();
     state().completeBoot();
-    state().enterDesktop('demo');
+    state().enterDesktop('guest');
     state().restart();
 
     expect(state().phase).toBe('booting');
@@ -102,8 +102,35 @@ describe('entry paths', () => {
 
     expect(result).toBe(true);
     expect(state().phase).toBe('desktop');
-    expect(state().session).toBe('demo');
+    // Signing in is a flag, not a third kind of session. It changes the badge
+    // and nothing about what the shell shows.
+    expect(state().session).toBe('guest');
+    expect(state().signedIn).toBe(true);
     expect(state().loginError).toBeNull();
+  });
+
+  it('clears the signed-in flag on log off, so the next visitor starts clean', () => {
+    state().powerOn();
+    state().completeBoot();
+    state().attemptLogin(DEMO_CREDENTIALS.username, DEMO_CREDENTIALS.password);
+    state().logOff();
+
+    expect(state().signedIn).toBe(false);
+  });
+
+  it('switches audience in place, without queueing a window over what is open', () => {
+    state().powerOn();
+    state().completeBoot();
+    state().enterDesktop('guest');
+    state().consumePendingApp();
+
+    state().setSession('recruiter');
+
+    expect(state().session).toBe('recruiter');
+    expect(state().phase).toBe('desktop');
+    // Entering AS a recruiter opens Recruiter Mode; correcting yourself to one
+    // must not, or the fix is more disruptive than the mistake.
+    expect(state().pendingAppId).toBeNull();
   });
 
   it('is forgiving about username case and whitespace', () => {

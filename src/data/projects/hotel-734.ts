@@ -1,82 +1,152 @@
 import type { Project } from '@/types/content';
 
 /**
- * 734 — a design prototype, and labelled as one.
+ * 734 — no longer a prototype.
  *
- * The temptation with a prototype this complete-looking is to describe it as a
- * hotel booking platform. It is not one yet: every reservation in it is a
- * literal in a data file. Saying so is what makes the rest of the description
- * believable.
+ * This entry described a clickable design running on literals in a data file.
+ * Between 15 and 18 November that became a working booking platform: Postgres,
+ * an availability and pricing engine, Paystack, staff and guest authentication,
+ * scheduled jobs, structured logging and backups. Twenty-five commits, and
+ * every item the old entry listed under "next" is done.
+ *
+ * Rewritten from the repository. The README still opens "Design prototype. No
+ * database, no payment gateway, no auth yet" while the rest of that same file
+ * documents the webhook signature scheme — the header is simply stale, and the
+ * code won again.
  */
 export const hotel734: Project = {
   id: 'hotel-734',
   displayName: '734 Hotel Platform',
   executable: 'Hotel734.exe',
   icon: 'hotel-734',
-  version: '0.2.0',
-  status: 'in-development',
+  version: '1.0.0',
+  status: 'beta',
   category: 'full-stack',
-  featured: false,
-  desktopShortcut: false,
+  // Promoted. It is the only project here that takes money from a stranger,
+  // and the correctness problems that come with that — overselling, double
+  // crediting, replayed webhooks — are the ones worth being asked about.
+  featured: true,
+  desktopShortcut: true,
 
   tagline:
-    'An approved design prototype for a Ghanaian hotel — guest site, booking flow and staff dashboard — running entirely on mock data, ahead of the build.',
+    'A hotel booking platform for a Ghanaian hotel — guest site, availability and pricing engine, Paystack payments, and a staff back office — where the hard parts are the ones that must not be wrong twice.',
 
   overview:
-    'A full hotel platform planned in three layers: a guest site, a booking engine with live availability and payment, and an admin dashboard for staff operations. This repository is the first phase — twelve routes covering the entire guest journey and the core staff screens, built to settle the look and the flows before a line of database code is written. Eight guest routes cover the home page, room listings and detail, a five-step booking flow, dining, spa, pool and events; four admin routes cover a daily operations dashboard, a filterable reservations table, a fourteen-day availability grid and a housekeeping board.',
+    'A guest books a room or a facility, pays by card or mobile money, and is confirmed by email, SMS or WhatsApp; the front desk sees the booking, checks them in, takes payment, and closes the month with occupancy, ADR and RevPAR. Around 26,500 lines of TypeScript across 169 files, a 20-model Postgres schema, and 405 tests over the arithmetic that must not be wrong: inventory, rates, tax, capacity, permissions and redaction.',
 
   problem:
-    'The requirements were locked but the design was not, and building the database layer first would have meant rebuilding it as soon as the client changed their mind about the booking flow — which, at that stage, they still should have been free to do.',
+    'Two bookings arriving in the same second must not take the same last room. A payment webhook delivered three times must credit once. A guest looking up a reservation must not be able to tell a wrong email from a wrong reference. None of these are visible in a demo, and all of them are expensive in a hotel — which is why most of the work in this repository is in the parts nobody sees.',
 
   solution:
-    'Every screen was built against a single mock data module with the real shapes and the real quantities: six room types, twenty-plus reservations, a fourteen-day occupancy forecast. That makes the prototype clickable end to end and reviewable by a non-technical owner, while keeping the swap to a database a change of import rather than a rewrite. Two decisions were made early because they are expensive later: money is stored in minor units with an explicit currency code, so adding a second currency is a display change rather than a migration, and every image renders through one component that draws a deterministic placeholder until real photography arrives.',
+    'Correctness is enforced at the only layer that can enforce it. Overselling is prevented by a per-room-type advisory lock and a re-check inside the same transaction, not by a check before it. Prices are recomputed server-side and no monetary value is accepted from the client. Payment credit is a compare-and-swap, so a retried webhook is a no-op rather than a second payment. Every amount is verified against Paystack’s API rather than trusted from the payload. And the whole system degrades: with no database it serves the sample content so the design stays reviewable, with no payment key it offers pay-at-hotel and says so, with no cron secret it refuses every job.',
 
-  role: 'Sole designer and developer of the prototype, and author of the requirements brief it was built from.',
+  role: 'Sole designer and developer — requirements brief, design, data model, booking engine, payment integration, security model, back office and tests.',
 
-  technologies: ['typescript', 'nextjs', 'react', 'tailwind', 'html', 'css', 'git'],
+  technologies: [
+    'typescript',
+    'nextjs',
+    'react',
+    'prisma',
+    'postgresql',
+    'sql',
+    'authentication',
+    'rest-apis',
+    'tailwind',
+    'accessibility',
+    'testing',
+    'vitest',
+    'vercel',
+    'software-architecture',
+    'git',
+  ],
 
   features: [
-    'Complete guest journey: home, room listings, room detail with a sticky booking rail, and a five-step booking flow ending in confirmation',
-    'Facility pages for dining, spa and gym, pool day passes, and event spaces with a quote enquiry',
-    'Admin dashboard: daily KPIs, arrivals, in-house guests, a fourteen-day occupancy forecast, booking sources and exceptions',
-    'Searchable and filterable reservations table with a detail drawer',
-    'Room-by-day availability grid with a rate strip, and a housekeeping status board organised by floor',
-    'Money handled in minor units with an explicit currency code throughout',
-    'A single media component that draws a deterministic placeholder, so dropping in real photography changes nothing else',
+    'Availability and pricing engine: inventory counted against date ranges, base rates with recurring rules, per-date overrides and promo codes',
+    'Booking creation under a per-room-type advisory lock with inventory re-checked inside the transaction, so two simultaneous bookings cannot oversell',
+    'Paystack payments by card and mobile money, with both the webhook and the callback verified against the API and credited by compare-and-swap',
+    'Confirmations by email, SMS and WhatsApp across six templates, with Ghana phone normalisation and four interchangeable transports',
+    'Facility booking for dining, spa, pool and events, where a booking fits only if the busiest overlapping moment still has capacity',
+    'Staff authentication with roles and capabilities, every privileged action asserted server-side and written to an audit log with before and after values',
+    'Guest accounts and reference-plus-email booking lookup, throttled and matched in-query so a wrong email is indistinguishable from a wrong reference',
+    'Front desk: check-in, check-out, cancellation, payment capture and room status, with check-out marking a room dirty rather than clean',
+    'Reports on standard definitions — occupancy, ADR and RevPAR, extras and no-shows excluded from ADR, split stays allocated per night at the rate sold',
+    'Three idempotent scheduled jobs behind a bearer-token endpoint that fails closed when its secret is unset, because the jobs cancel bookings',
+    'A Ghana VAT and levy breakdown worked backwards from VAT-inclusive prices, with rates as configuration rather than constants',
+    'Structured JSON logging with redaction by key and by shape, a health check that queries the database and answers 503, and a backup script that prints its own restore verification',
   ],
 
   architecture:
-    'Route groups separate the two audiences: the guest site carries the header, footer and contact button, while the admin section renders with a sidebar and none of the site chrome. All content lives in one data module and all money and date formatting in another, which is the seam the database will eventually replace.',
+    'Every rule that can be pure is pure: inventory, rate resolution, capacity arithmetic, tax, job selection, permissions and redaction are plain functions over plain data, which is why 405 tests need no database and no clock. The database layer sits behind one repository module, and every read works with or without a connection string — unset serves the sample content, set returns the same shapes from Postgres. Route groups separate the two audiences, and guards are per-page rather than per-layout: layouts and pages render in parallel, so a layout-level redirect still streamed the whole overview into the body of the 307.',
 
-  // No challenges recorded: this phase was design work, and inventing an
-  // engineering war story for it would be the kind of embellishment the rest
-  // of this portfolio is arranged to avoid. The Engineering tab stays hidden.
-  challenges: [],
+  challenges: [
+    {
+      challenge:
+        'Every room and facility booking failed inside the transaction with "Failed to deserialize column of type void". The lock was correct and the query was not.',
+      solution:
+        '`pg_advisory_xact_lock` returns void, and Prisma cannot deserialize a void column. Confining the call to a CTE and selecting a constant out of it keeps the lock while giving Prisma an integer to read — and because the function is volatile and referenced in FROM, Postgres cannot optimise it away. The lock is transaction-scoped on purpose: Neon’s pooler runs in transaction mode, so a session-level lock would have leaked onto whichever connection the pooler handed out next.',
+    },
+    {
+      challenge:
+        'Payment gateways deliver webhooks more than once, and a hotel that credits a payment twice has a refund and a lost guest.',
+      solution:
+        'Credit is a compare-and-swap narrowed by the current status, so the second delivery updates nothing. The signature is a timing-safe hex HMAC-SHA512 of the raw body, and the amount is verified against Paystack’s own API rather than read from the payload — a mismatch is banked as received but never confirms the room. The confirmation message fires only on first application, so a retried webhook cannot text the guest twice either.',
+    },
+    {
+      challenge:
+        'A booking lookup that answers "no such reference" and "wrong email" differently is a guest-enumeration oracle, and one that answers instantly is a brute-force target.',
+      solution:
+        'The email is matched inside the query rather than compared afterwards, so both failures return the same nothing, and attempts are throttled on the reference. Guest sessions live in their own table behind their own cookie and cannot open the admin area at all — the two audiences share no credential.',
+    },
+    {
+      challenge:
+        'A rates screen is where a typo becomes money. A multiplier entered as 15 rather than 1.5 does not look wrong on the page.',
+      solution:
+        'Validation rejects the expensive mistakes specifically — multipliers out of range, more than two decimal places, implausible amounts, no-op rules, and promo codes carrying both a percentage and a flat amount — and every change is audited with its before and after values. Thirty-three tests cover that one screen.',
+    },
+    {
+      challenge:
+        'The accessibility pass found the palette failing where it was least visible: four translucent tokens below ratio, including every input placeholder at 2.9:1.',
+      solution:
+        'The contrast maths became a test over the palette rather than a one-off audit, so a future token cannot quietly fail. Three hand-rolled modals were replaced by one dialog with Escape, a focus trap and focus restoration, alongside a skip link, a visible focus ring, reduced-motion support and decorative media layers hidden from assistive technology.',
+    },
+    {
+      challenge:
+        'The billing document looked like it should be a VAT invoice, and calling it one would have been a compliance claim rather than a feature.',
+      solution:
+        'It is labelled a statement, on the page itself. Ghana’s e-VAT is a clearance model: an invoice needs GRA VSDC approval and an embedded signature, so a document generated locally cannot be one however correct its arithmetic. The tax breakdown reflects the 2025 Act — the COVID levy gone, the cascade removed — and the tourism levy defaults to zero, because whether this hotel charges it is a question for its accountant.',
+    },
+  ],
 
   lessons: [
-    'Building the whole surface on mock data first made the design conversation concrete, and made every later database decision follow from a screen that already existed rather than from a guess about one.',
-    'Storing money in minor units with a currency code costs nothing on day one and saves a migration later. Storing a price as a float costs nothing on day one too, right up until it does.',
+    'The interesting problems in a booking system are all concurrency and idempotency, and none of them are visible in a demo. The screens were the easy half.',
+    'Degrading loudly beats failing quietly. No database serves the sample content, no payment key offers pay-at-hotel and says so, no cron secret refuses every job — each absence has one defined behaviour rather than a stack trace.',
+    'Writing the rules as pure functions over plain data is what made 405 tests possible without a database or a clock, and it is the reason the arithmetic is the part I trust most.',
+    'Naming a document honestly is a design decision. Calling the statement an invoice would have been a legal claim I could not support.',
   ],
 
   buildLog: {
     done: [
-      'Requirements brief agreed and locked',
-      'Guest site — eight routes covering the full journey, on mock data',
-      'Admin dashboard — four routes covering daily operations, reservations, calendar and housekeeping',
-      'Pre-build checklist prepared: payment account, SMS sender ID, domain, photography shot list',
+      'Design prototype — the full guest journey and the core staff screens, approved on sample data',
+      'Prisma schema and Postgres behind one repository layer that still renders without a database',
+      'Availability and pricing engine, server-side quoting, and booking creation safe under concurrency',
+      'Staff authentication, roles and capabilities, per-page guards and an audit log',
+      'Paystack payments, guest accounts and booking lookup, facility booking with capacity checks',
+      'Rates, guests, reports, staff and facilities admin screens',
+      'Scheduled jobs, confirmations across email, SMS and WhatsApp, policy pages and billing statements',
+      'Accessibility and performance pass, error boundaries and loading states, structured logging, health check and backups',
+      '32 hotel photographs matched to what each room type actually claims, converted from PNG to JPEG — 75 MB down to 7.8 MB',
     ],
     next: [
-      'Prisma schema and Postgres, replacing the mock data module',
-      'Real availability logic — inventory counted against date ranges',
-      'Paystack integration for mobile money and cards, with a hold job for pay-at-hotel bookings',
-      'Authentication: optional guest accounts and role-based staff logins',
-      'Remaining admin sections — rates, facility bookings, guests, reports, staff',
+      'Launch: production database, Paystack live keys, domain and the first real booking',
+      'Legal review of the policy pages, which currently carry a notice saying they have not had one',
     ],
-    updated: '2026-08-10',
+    updated: '2026-11-19',
   },
 
   screenshots: [],
-  links: {},
+  links: {
+    github: 'https://github.com/AdrahSeedorf/734',
+  },
   // Dates are taken from the repository history rather than from memory. For
   // the projects that began as coursework the real start is earlier, but an
   // approximate date nobody can check is worth less than a precise one that

@@ -107,7 +107,7 @@ export const skills: readonly Skill[] = [
     name: 'Web Accessibility',
     category: 'frontend',
     level: 'working-knowledge',
-    note: 'Labelled dialogs with managed focus, keyboard move and resize, contrast-tested surfaces, high-contrast and reduced-motion modes.',
+    note: 'Labelled dialogs with managed focus, keyboard move and resize, high-contrast and reduced-motion modes, and contrast enforced as a test over the palette rather than a one-off audit.',
   },
 
   {
@@ -130,6 +130,7 @@ export const skills: readonly Skill[] = [
     name: 'REST APIs',
     category: 'backend',
     level: 'working-knowledge',
+    note: 'Payment webhooks in 734: signature verification against the raw body, amounts confirmed against the provider rather than the payload, and idempotent credit.',
   },
 
   {
@@ -137,7 +138,7 @@ export const skills: readonly Skill[] = [
     name: 'Prisma',
     category: 'backend',
     level: 'working-knowledge',
-    note: 'Schema design, migrations and typed queries on the ADRAH Farms platform.',
+    note: 'Schema design, migrations and typed queries on ADRAH Farms and 734, including raw SQL inside transactions for advisory locking.',
   },
   {
     id: 'authentication',
@@ -153,6 +154,7 @@ export const skills: readonly Skill[] = [
     name: 'PostgreSQL',
     category: 'databases',
     level: 'working-knowledge',
+    note: 'Transaction-scoped advisory locks to prevent overselling in 734, chosen over session locks because a pooler in transaction mode would leak them.',
   },
 
   // --- Cloud -------------------------------------------------------------
@@ -183,7 +185,7 @@ export const skills: readonly Skill[] = [
     name: 'Application Security',
     category: 'security',
     level: 'learning',
-    note: 'Secure defaults, secret handling, and input validation.',
+    note: 'Secure defaults and secret handling, webhook signature verification, lookups written so a wrong email cannot be told from a wrong reference, log redaction by key and by shape, and endpoints that fail closed when their secret is unset.',
   },
 
   // --- Tools -------------------------------------------------------------
@@ -204,7 +206,7 @@ export const skills: readonly Skill[] = [
     name: 'Vitest',
     category: 'tools',
     level: 'proficient',
-    note: '357 tests in S-OS and 135 in the ADRAH Farms platform, covering pure logic, stores and rendered applications.',
+    note: '416 tests in S-OS, around 1,580 on ADRAH Farms and 405 on 734, covering pure logic, stores and rendered applications.',
   },
 
   {

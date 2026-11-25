@@ -113,7 +113,8 @@ export const sOs: Project = {
       'Milestone 15 — accessibility and performance audit: contrast fixes, focus management, landmarks, and code-splitting every application',
       'Milestone 16 — synthesised sound design and the Settings application',
       'The monitor bezel, the error pages as system dialogs, and a privacy page written from the code and pinned by a test that fails if any analytics or cookie write appears in the source',
-      '416 tests, including an axe-core sweep of every screen and a contrast audit that composites translucent surfaces',
+      'Two audiences the shell actually arranges itself around — a recruiter gets the shortlist and the summary, a guest gets the whole disk and the engineering — with a test that fails if either one can reach something the other cannot',
+      '436 tests, including an axe-core sweep of every screen and a contrast audit that composites translucent surfaces',
     ],
     next: [
       'Milestone 17 — deployment',

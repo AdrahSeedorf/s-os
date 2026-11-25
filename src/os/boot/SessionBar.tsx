@@ -6,7 +6,6 @@ import { useSystemStore } from '@/stores/systemStore';
 
 const SESSION_LABEL = {
   guest: 'Guest session',
-  demo: 'Signed in as guest',
   recruiter: 'Recruiter Mode',
 } as const;
 
@@ -19,6 +18,7 @@ const SESSION_LABEL = {
  */
 export function SessionBar() {
   const session = useSystemStore((state) => state.session);
+  const signedIn = useSystemStore((state) => state.signedIn);
   const pendingAppId = useSystemStore((state) => state.pendingAppId);
   const logOff = useSystemStore((state) => state.logOff);
   const restart = useSystemStore((state) => state.restart);
@@ -28,7 +28,11 @@ export function SessionBar() {
     <GlassPanel tone="strong" className="flex flex-wrap items-center justify-between gap-3 p-3">
       <div className="flex items-center gap-2.5">
         <Badge tone="accent" dot>
-          {session ? SESSION_LABEL[session] : 'No session'}
+          {session
+            ? signedIn
+              ? 'Signed in as guest'
+              : SESSION_LABEL[session]
+            : 'No session'}
         </Badge>
         {pendingAppId ? (
           <span className="text-muted font-mono text-[11px]">

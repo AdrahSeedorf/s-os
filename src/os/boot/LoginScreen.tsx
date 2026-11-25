@@ -180,18 +180,25 @@ export function LoginScreen() {
             </GlassPanel>
 
             {/* The two routes that matter most, given equal visual weight to
-                the sign-in form rather than being tucked underneath it. */}
+                the sign-in form rather than being tucked underneath it.
+
+                The descriptions say what each one ARRANGES, not what it
+                grants, because neither grants anything. "Continue as Guest"
+                reads like the modest option and people pick it out of
+                politeness, so it has to be clear that it is the longer way
+                round rather than the lesser one — and Settings can undo
+                either choice in a click. */}
             <div className="grid gap-3 sm:grid-cols-2">
               <EntryCard
                 icon="recruiter"
-                title="Recruiter Mode"
-                description="Everything professional, in one window"
+                title="I'm here to hire"
+                description="The shortlist and the summary, in one window"
                 onSelect={() => enter('recruiter')}
               />
               <EntryCard
                 icon="sos"
-                title="Continue as Guest"
-                description="Explore the full system"
+                title="I'm here to look around"
+                description="The whole system, opening on the engineering"
                 onSelect={() => enter('guest')}
               />
             </div>

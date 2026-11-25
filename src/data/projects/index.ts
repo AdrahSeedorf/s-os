@@ -25,8 +25,8 @@ export const projects: readonly Project[] = [
   adrahFarms,
   capstone,
   evNetworkToolkit,
+  hotel734,
   libraryManagement,
   nineBoardTicTacToe,
-  hotel734,
   finalLevel,
 ];

@@ -174,11 +174,12 @@ function MobileHome({
   onSwitcher: () => void;
 }) {
   const profile = getProfile();
+  const session = useSystemStore((state) => state.session);
 
   // The same derived list the desktop uses, plus everything else launchable —
   // a phone has no Start menu to fall back to, so the home grid has to hold
   // the full set rather than a curated few.
-  const featured = getDesktopItems();
+  const featured = getDesktopItems(session ?? 'guest');
   const others = applications.filter(
     (app) =>
       app.hidden !== true &&
