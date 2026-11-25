@@ -143,7 +143,116 @@ export const hotel734: Project = {
     updated: '2026-11-19',
   },
 
-  screenshots: [],
+  /**
+   * Captured against a seeded database with bookings made through the real
+   * flow. Every guest name, phone number and figure is invented.
+   */
+  screenshots: [
+    {
+      src: '/projects/hotel-734/home.png',
+      alt: 'The 734 home page: a dark hero reading "Land, work, sleep properly", an 18-room Accra hotel five minutes from Kotoka, with a date and guest search bar below it.',
+      caption:
+        'Eighteen rooms, five minutes from the airport. The search bar is the whole proposition — direct booking, confirmed immediately.',
+      width: 1470,
+      height: 801,
+    },
+    {
+      src: '/projects/hotel-734/rooms.png',
+      alt: 'Room listings showing Executive Queen, Deluxe King and Corner Studio as photographed cards with size, bed configuration, occupancy and a nightly rate marked inclusive of VAT and levies.',
+      caption:
+        'Six room types. Every rate is shown VAT-inclusive, because that is the figure a guest is actually quoted.',
+      width: 1470,
+      height: 803,
+    },
+    {
+      src: '/projects/hotel-734/room-detail.png',
+      alt: 'The Deluxe King page with a large photograph of the room and two smaller images of the bathroom and an alternative aspect, above the rate and a check-availability action.',
+      caption:
+        'Thirty-two photographs, matched to what each room type actually claims — no bath shot on a room advertised as shower-only.',
+      width: 1470,
+      height: 806,
+    },
+    {
+      src: '/projects/hotel-734/booking-room.png',
+      alt: 'Step two of the booking flow, listing available room types for the chosen dates with per-night pricing, warnings where a room sleeps fewer guests than requested, a remaining-availability note, and a running total broken down in a side panel.',
+      caption:
+        'Availability and price are computed on the server for these exact dates. Rooms that cannot take the party size say so rather than failing later.',
+      width: 1470,
+      height: 802,
+    },
+    {
+      src: '/projects/hotel-734/booking-extras.png',
+      alt: 'Step three of the booking flow offering airport transfer, breakfast, late checkout and laundry, with breakfast and late checkout selected and the side panel total updated to include them.',
+      caption:
+        'Extras are priced per stay or per person as appropriate, and the total recalculates server-side — no monetary value is ever accepted from the browser.',
+      width: 1470,
+      height: 804,
+    },
+    {
+      src: '/projects/hotel-734/booking-complete.png',
+      alt: 'A confirmation screen reading "Room reserved" with a booking reference, the room, dates, nights and guests, a total and an outstanding balance, marked awaiting payment.',
+      caption:
+        'The reference is half of the lookup credential — the other half is the email it was booked with, matched inside the query so a wrong one is indistinguishable from a wrong reference.',
+      width: 1470,
+      height: 803,
+    },
+    {
+      src: '/projects/hotel-734/admin-overview.png',
+      alt: 'The staff overview for a single day: occupancy, arrivals, amount collected and a count of items needing attention, beside lists of guests arriving today and guests in house with check-in and check-out actions.',
+      caption:
+        'The front desk’s first screen. Every action on it asserts its capability on the server and writes an audit event.',
+      width: 1470,
+      height: 803,
+    },
+    {
+      src: '/projects/hotel-734/admin-reservations.png',
+      alt: 'The reservations table with status filters, listing guests with booking reference, room, dates, source and balance across checked-out, in-house, confirmed and pending-payment states.',
+      caption:
+        'Direct, phone, walk-in and channel bookings in one list. Balance and status are derived from payment rows rather than stored on the reservation.',
+      width: 1470,
+      height: 805,
+    },
+    {
+      src: '/projects/hotel-734/admin-reports.png',
+      alt: 'A reporting period with occupancy, ADR, RevPAR and amount collected, above a revenue breakdown separating room revenue from extras, and a note that two out-of-order rooms are still counted as available.',
+      caption:
+        'Rooms and extras are separated because ADR is a room-only figure. Out-of-order rooms still count as available — hiding them would flatter occupancy.',
+      width: 1470,
+      height: 809,
+    },
+    {
+      src: '/projects/hotel-734/admin-report-definitions.png',
+      alt: 'Revenue broken down by booking source and by room type, above a panel headed "How these are calculated" defining occupancy, ADR, RevPAR and how split stays are allocated.',
+      caption:
+        'The definitions are on the page. RevPAR is computed from the same inputs rather than as ADR times occupancy, so a rounding error cannot propagate.',
+      width: 1470,
+      height: 798,
+    },
+    {
+      src: '/projects/hotel-734/admin-rates.png',
+      alt: 'A four-week calendar of per-date rate overrides for one room type, with weekend nights highlighted at a raised price, above a list of promo codes showing discount, conditions and usage count.',
+      caption:
+        'A typed date beats every rule. Promo codes apply to the room subtotal only — a code meant to shift rooms should not also discount an airport transfer.',
+      width: 1470,
+      height: 799,
+    },
+    {
+      src: '/projects/hotel-734/admin-availability.png',
+      alt: 'A fourteen-day grid of every room against every date, colour-coded for booked, unpaid, free and out of order, with one Deluxe King marked out of order for the full fortnight.',
+      caption:
+        'Room by room, night by night. Unpaid holds are distinguished from confirmed bookings, because only one of them is revenue.',
+      width: 1470,
+      height: 802,
+    },
+    {
+      src: '/projects/hotel-734/admin-staff.png',
+      alt: 'The staff and roles screen listing an administrator, a manager, a front desk account and a housekeeping account with their roles and sign-in history, above a note that accounts are deactivated rather than deleted.',
+      caption:
+        'Accounts are deactivated, never deleted, so a payment keeps its author. The banner warning about a single administrator is the guard against locking yourself out.',
+      width: 1470,
+      height: 778,
+    },
+  ],
   links: {
     github: 'https://github.com/AdrahSeedorf/734',
   },
