@@ -80,7 +80,55 @@ export const libraryManagement: Project = {
     'One commit per fix, named for the failure rather than the change, turns a git history into documentation that a reviewer can actually follow.',
   ],
 
-  screenshots: [],
+  /**
+   * A console application, so these are terminal captures. They are chosen to
+   * show behaviour rather than menus: one loan carried from request through a
+   * queued reservation to a return, plus the test run that backs the claim.
+   * The two that matter are the refusal and the handoff — a screenshot of a
+   * menu proves nothing a reader could not have assumed.
+   */
+  screenshots: [
+    {
+      src: '/projects/library-management/tests.png',
+      alt: 'Maven surefire output listing nested test classes for round trips, malformed input, validation, reservations, loans, listings, book removal, data integrity and input handling, ending with "Tests run: 41, Failures: 0, Errors: 0, Skipped: 0".',
+      caption:
+        '41 tests, grouped by the defect class each one guards. The console suite drives the menus as a person would and checks the files afterwards, which is the only way to test a program whose interface is standard input.',
+      width: 1470,
+      height: 1124,
+    },
+    {
+      src: '/projects/library-management/loan.png',
+      alt: 'The main menu and loans sub-menu, followed by a loan of The Hobbit by J.R.R. Tolkien to patron 1004, answering with the borrower name Ada Lovelace and a due date.',
+      caption:
+        'A loan, from the menu to the due date. The reservation list is checked straight afterwards and reports that nobody is waiting.',
+      width: 1470,
+      height: 1044,
+    },
+    {
+      src: '/projects/library-management/reserve.png',
+      alt: 'A second attempt to loan the same book, answered with "has already been loaned out", an offer to reserve it, and after entering patron 1002 the confirmation that Grace Hopper is number one in the queue.',
+      caption:
+        'Asking for a book that is out offers the queue rather than refusing. A patron already holding the book, or already waiting, is turned away — otherwise joining twice would be a way to jump your own place.',
+      width: 1470,
+      height: 1023,
+    },
+    {
+      src: '/projects/library-management/reservations.png',
+      alt: 'The reservations view showing The Hobbit by J.R.R. Tolkien, currently with Ada Lovelace and due 2026-12-18, with Grace Hopper first in the queue and the date she started waiting.',
+      caption:
+        'The queue names who holds the book now, when it is due back, and how long each person has been waiting.',
+      width: 1470,
+      height: 1101,
+    },
+    {
+      src: '/projects/library-management/return.png',
+      alt: 'A return attempted with the wrong patron, refused with "The Hobbit is on loan to Ada Lovelace, not to Linus Torvalds. Nothing has been changed." Below it the correct return succeeds and the program reports the book has been set aside for Grace Hopper, who has been waiting since 2026-11-27.',
+      caption:
+        'The refusal is one of the eleven defects, made visible. The original decremented the borrow count on whoever was typed in — so the real borrower stayed credited forever while an unrelated patron went to minus one, and that negative was written back to the patron file. Underneath, the correct return closes the loan and hands the book straight to the person at the front of the queue.',
+      width: 1470,
+      height: 1324,
+    },
+  ],
   links: {
     github: 'https://github.com/AdrahSeedorf/library-management',
   },
