@@ -94,7 +94,68 @@ export const evNetworkToolkit: Project = {
     'Robustness that falls out of how a planner scores is not the same as a planner that understands the risk. The greedy planners strand almost nobody on the truck corridor, and none of them models a full car park at all.',
   ],
 
-  screenshots: [],
+  /**
+   * Figures, not screenshots — this project has no interface. They are the
+   * dark variants of the SVGs the toolkit's own plotting scripts generate, so
+   * they sit in a dark window without a white slab around them, and they stay
+   * vector because rasterising a map of 227 labelled stations would defeat
+   * the point of it.
+   *
+   * Ordered as an argument rather than a tour: here is the real network, here
+   * is a second one that is nothing like it, here is the measurement that
+   * contradicted the inherited model, here is when any of it matters, here is
+   * what it changes, and here is the structure that made it possible.
+   */
+  screenshots: [
+    {
+      src: '/projects/ev-network-toolkit/sydney-real-map.svg',
+      alt: '227 OpenStreetMap charging stations across greater Sydney, coloured by peak charger load, with 11 candidate sites marked as hollow rings.',
+      caption:
+        'The real Sydney network, ingested from OpenStreetMap and OSRM. The hollow rings are candidate sites the toolkit is being asked to rank.',
+      width: 1000,
+      height: 720,
+    },
+    {
+      src: '/projects/ev-network-toolkit/hume-map.svg',
+      alt: "The Hume corridor from Sydney to Melbourne, with each town's charger load. Goulburn, Yass and Albury are darkest, at full utilisation.",
+      caption:
+        'The second domain runs the same engine over this corridor — truck drivers under the Heavy Vehicle National Law, stopping at 40 real rest areas.',
+      width: 1000,
+      height: 720,
+    },
+    {
+      src: '/projects/ev-network-toolkit/wait-error.svg',
+      alt: 'A dumbbell chart on a log scale. For each of four planners, the measured wait sits far to the left of the wait the static model claimed, with gaps running from 6 times too high to 1,476 times too high.',
+      caption:
+        'The inherited static model against measured waiting time. It overstated the wait by between 6 and 1,476 times — the result that justified replacing it.',
+      width: 860,
+      height: 360,
+    },
+    {
+      src: '/projects/ev-network-toolkit/saturation.svg',
+      alt: 'Mean generalised cost per trip for all five planners as the fleet grows from 200 to 6,400 vehicles. The five lines are indistinguishable at 200 vehicles and fan apart to a spread of 1,669 dollars at 6,400, with farthest-progress rising fastest.',
+      caption:
+        'Below saturation every planner is within cents of the others and the sophistication is wasted. The interesting question is where that stops being true.',
+      width: 860,
+      height: 430,
+    },
+    {
+      src: '/projects/ev-network-toolkit/siting-disagreement.svg',
+      alt: 'A slope chart ranking eleven candidate sites under each congestion engine. The lines cross heavily: the site the event-driven engine ranks first is only seventh under the static tally.',
+      caption:
+        'The same eleven sites, ranked by each engine. They disagree about which one to build first, which is what makes the choice of engine a decision rather than a detail.',
+      width: 860,
+      height: 500,
+    },
+    {
+      src: '/projects/ev-network-toolkit/architecture.svg',
+      alt: 'A layered diagram: Network, Router and Candidates feed five planners, which feed two congestion engines, all sitting above a seam. Below the seam is a single domain-specific layer holding resource conversion, curves and prices. The three commands route, compare and site sit at the bottom.',
+      caption:
+        'The seam. Everything above it is domain-agnostic; everything an agent needs to know about being an electric car, or a truck driver, lives below it.',
+      width: 860,
+      height: 530,
+    },
+  ],
   links: {
     github: 'https://github.com/AdrahSeedorf/ev-charging',
   },
