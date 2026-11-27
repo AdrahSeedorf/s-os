@@ -278,6 +278,28 @@ export const AVAILABILITY_LABEL: Readonly<Record<AvailabilityStatus, string>> = 
   unavailable: 'Not Currently Available',
 };
 
+/**
+ * One dated step in the story, for the About application's timeline.
+ *
+ * The image is optional and that is deliberate rather than lazy: an entry with
+ * nothing to show still has a date and a sentence, so the timeline reads
+ * correctly with no photographs at all and simply gets richer as they arrive.
+ * A placeholder frame saying "photo pending" would be the alternative, and it
+ * would make a finished section look unfinished for as long as it took to go
+ * and take the picture.
+ */
+export interface JourneyEntry {
+  readonly id: string;
+  /** Month precision. Days are noise at this scale and invite false accuracy. */
+  readonly date: IsoDate;
+  /** Absent means a moment rather than a span. */
+  readonly endDate?: IsoDate;
+  readonly title: string;
+  /** One or two sentences. This is a timeline, not the bio. */
+  readonly detail: string;
+  readonly image?: Screenshot;
+}
+
 export interface Profile {
   readonly name: string;
   readonly displayName: string;
@@ -291,10 +313,19 @@ export interface Profile {
   readonly bio: readonly string[];
   /** Three to five short statements of what he is aiming at. */
   readonly focus: readonly string[];
+  /** The story in order, oldest first. Empty renders nothing at all. */
+  readonly journey: readonly JourneyEntry[];
   readonly email?: string;
   readonly github?: string;
   readonly linkedin?: string;
   readonly website?: string;
+  /**
+   * Personal accounts. Separated from `github` and `linkedin` in the type as
+   * well as in the interface, because they are a different kind of link and
+   * the two professional ones must never end up visually equal to them.
+   */
+  readonly x?: string;
+  readonly instagram?: string;
   readonly avatar?: Screenshot;
 }
 

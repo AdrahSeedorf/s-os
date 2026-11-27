@@ -98,7 +98,14 @@ export function ContactApp() {
     }
   };
 
-  const hasDirectLinks = Boolean(profile.email ?? profile.github ?? profile.linkedin);
+  const hasDirectLinks = Boolean(
+    profile.email ??
+      profile.github ??
+      profile.linkedin ??
+      profile.website ??
+      profile.x ??
+      profile.instagram,
+  );
 
   return (
     <AppScreen>
@@ -196,10 +203,26 @@ export function ContactApp() {
 
       <AppSection title="Direct">
         {hasDirectLinks ? (
-          <div className="flex flex-wrap items-center gap-2">
-            {profile.email ? <CopyableEmail email={profile.email} /> : null}
-            <ExternalAction href={profile.github} label="GitHub" />
-            <ExternalAction href={profile.linkedin} label="LinkedIn" />
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {profile.email ? <CopyableEmail email={profile.email} /> : null}
+              <ExternalAction href={profile.github} label="GitHub" />
+              <ExternalAction href={profile.linkedin} label="LinkedIn" />
+              <ExternalAction href={profile.website} label="Website" />
+            </div>
+
+            {/* Deliberately a separate, quieter row. These are personal
+                accounts, and a recruiter scanning for the professional two
+                should not have to pick them out of a line of six equals. */}
+            {profile.x || profile.instagram ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-muted text-[11px] tracking-[0.06em] uppercase">
+                  Elsewhere
+                </span>
+                <ExternalAction href={profile.x} label="X" />
+                <ExternalAction href={profile.instagram} label="Instagram" />
+              </div>
+            ) : null}
           </div>
         ) : (
           <p className="text-muted text-[12px]">

@@ -116,6 +116,38 @@ describe('About', () => {
       expect(screen.getByText(paragraph)).toBeInTheDocument();
     }
   });
+
+  it('renders the journey in order, oldest first', () => {
+    render(<AboutApp />);
+
+    const journey = getProfile().journey;
+    for (const entry of journey) {
+      expect(screen.getByText(entry.title)).toBeInTheDocument();
+    }
+
+    // Order carried by the markup, not only by the data file. A timeline that
+    // renders its steps out of sequence is worse than no timeline.
+    const rendered = screen
+      .getAllByRole('listitem')
+      .map((item) => item.querySelector('time')?.getAttribute('datetime'))
+      .filter((date): date is string => date !== null && date !== undefined);
+
+    const dates = journey.map((entry) => entry.date);
+    expect(rendered.slice(0, dates.length)).toEqual(dates);
+    expect([...dates]).toEqual([...dates].sort());
+  });
+
+  it('renders journey entries that have no image', () => {
+    // The whole point of the optional image. If this ever needs one, the
+    // section has become something that cannot ship until a photo exists.
+    const withoutImages = getProfile().journey.filter((entry) => entry.image === undefined);
+    expect(withoutImages.length).toBeGreaterThan(0);
+
+    render(<AboutApp />);
+    for (const entry of withoutImages) {
+      expect(screen.getByText(entry.detail)).toBeInTheDocument();
+    }
+  });
 });
 
 describe('Skills', () => {

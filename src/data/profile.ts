@@ -32,9 +32,79 @@ export const profile: Profile = {
     'The governance and compliance side of software',
   ],
 
+  /**
+   * The story in order.
+   *
+   * Every entry below is sourced from something checkable — a certificate
+   * date, a repository's first commit, a handover. The one thing missing is
+   * the opening: leaving Ghana, arriving here, and why computer science. That
+   * is the part only Seedorf can write, and inventing it would be the exact
+   * failure this portfolio is arranged to avoid. Add it as a first entry with
+   * the date it happened.
+   *
+   * Images are optional on purpose. Nothing here has one yet and the section
+   * still reads correctly; each will slot in without any other change.
+   */
+  journey: [
+    {
+      id: 'diploma-start',
+      date: '2023-02',
+      endDate: '2024-09',
+      title: 'Diploma in ICT, Western Sydney University International College',
+      detail:
+        'The route into the degree. Eighteen months of fundamentals, ending with the award in September 2024.',
+    },
+    {
+      id: 'degree-start',
+      date: '2024-02',
+      title: 'Began the Bachelor of Computer Science',
+      detail:
+        'Started the degree while the diploma was still running, concentrating in systems programming.',
+    },
+    {
+      id: 'first-java',
+      date: '2024-06',
+      title: 'A first-year Java assignment, submitted and forgotten',
+      detail:
+        'A console library system. It was marked, and that was meant to be the end of it — two years later it became the project that taught me the most.',
+    },
+    {
+      id: 'hotel-734',
+      date: '2026-01',
+      title: '734 — designing before building',
+      detail:
+        'A hotel platform for a Ghanaian client, started as a clickable prototype on sample data so the flows could be approved before a line of database code existed.',
+    },
+    {
+      id: 'capstone',
+      date: '2026-06',
+      title: 'Capstone delivered to its sponsor',
+      detail:
+        'A team of four, a real client, and agile from requirements gathering through to handover. I led the team and owned the supervisor module.',
+    },
+    {
+      id: 'build-year',
+      date: '2026-08',
+      title: 'Three projects at once',
+      detail:
+        'ADRAH Farms, the EV Network Toolkit and S-OS all began within weeks of each other — a production system for a working farm, a research engine, and the portfolio you are reading this in.',
+    },
+    {
+      id: 'graduation',
+      date: '2027-01',
+      title: 'Graduation, expected',
+      detail: 'Bachelor of Science in Computer Science, Western Sydney University.',
+    },
+  ],
+
   email: 'seedorfobengmireku7@gmail.com',
   github: 'https://github.com/AdrahSeedorf',
   linkedin: 'https://www.linkedin.com/in/seedorf-obeng-mireku-b55379286',
+  // Paste the full profile URLs in to turn these on. Absent means absent:
+  // the Contact application renders nothing at all for a missing one rather
+  // than a dead icon.
+  // x: 'https://x.com/<handle>',
+  // instagram: 'https://www.instagram.com/<handle>',
 
   avatar: {
     src: '/brand/avatar.jpg',
