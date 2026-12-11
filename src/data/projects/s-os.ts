@@ -49,7 +49,7 @@ export const sOs: Project = {
 
   features: [
     'Window manager: open, close, minimise, maximise, restore, focus, drag and resize, with correct z-ordering across multiple simultaneous windows',
-    'Boot sequence and simulated login with guest, demo and Recruiter Mode entry paths',
+    'Boot sequence and simulated login with two entry paths — the shortlist for someone hiring, the whole system for someone looking around — switchable later from Settings',
     'Virtual filesystem shared by File Explorer, My Computer, the Start menu and the terminal',
     'Interactive terminal with a registered command table, history and tab completion',
     'Unified search across projects, applications, skills and documents',

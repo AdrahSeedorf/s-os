@@ -85,9 +85,9 @@ export const profile: Profile = {
     {
       id: 'build-year',
       date: '2026-08',
-      title: 'Three projects at once',
+      title: 'Four projects at once',
       detail:
-        'ADRAH Farms, the EV Network Toolkit and S-OS all began within weeks of each other — a production system for a working farm, a research engine, and the portfolio you are reading this in.',
+        'ADRAH Farms, the EV Network Toolkit, Hidden Truths and S-OS all began within weeks of each other — a production system for a working farm, a research engine, a private app secured in the database, and the portfolio you are reading this in.',
     },
     {
       id: 'graduation',

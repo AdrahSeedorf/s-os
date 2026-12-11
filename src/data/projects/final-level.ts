@@ -11,8 +11,8 @@ import type { Project } from '@/types/content';
  *
  * Renamed in October 2026. This entry was called "Hidden Truths" because the
  * two were one repository; they are now two. Hidden Truths is the V2 platform
- * this app hands off to, in its own repository, and it is not described here —
- * so the name belongs to it rather than to V1.
+ * this app hands off to, in its own repository, and it now has its own entry
+ * (`hidden-truths.ts`) — so the name belongs to it rather than to V1.
  *
  * Rewritten at the same time, because the repository had changed underneath
  * the entry: the AI date planner it used to lead with left for V2, and the app
@@ -35,7 +35,7 @@ export const finalLevel: Project = {
     'A cinematic narrative web application — puzzle sequence, story reveal and a replayable journey — deployed privately behind a middleware access gate that protects the media as well as the pages.',
 
   overview:
-    'Final Level is a single-page experience that moves through a sequence of distinct screens: a welcome, a journey map, five puzzle challenges, a decryption chamber, a story sequence, and an unlocked second half containing a memory archive. Around 6,000 lines of React and TypeScript across 52 files, with animated transitions between every screen, layered audio, and progress saved across visits. It ends by handing off to a separate application, and it is deployed, because the person it was made for needed to open it on her own device — which is what made the access gate necessary.',
+    'Final Level is a single-page experience that moves through a sequence of distinct screens: a welcome, a journey map, five puzzle challenges, a decryption chamber, a story sequence, and an unlocked second half containing a memory archive. Around 6,000 lines of React and TypeScript across 52 files, with animated transitions between every screen, layered audio, and progress saved across visits. It ends by handing off to Hidden Truths, a separate application with its own entry here, and it is deployed, because the person it was made for needed to open it on her own device — which is what made the access gate necessary.',
 
   problem:
     'Deploying it put real photographs, a video and the narrative itself on a public host. Page-level access checks cannot protect any of that: anything under the public directory is served by the static file handler and never runs application code, so a link to a photo is a link anyone can follow.',

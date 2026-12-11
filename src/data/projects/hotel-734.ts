@@ -6,7 +6,7 @@ import type { Project } from '@/types/content';
  * This entry described a clickable design running on literals in a data file.
  * Between 15 and 18 November that became a working booking platform: Postgres,
  * an availability and pricing engine, Paystack, staff and guest authentication,
- * scheduled jobs, structured logging and backups. Twenty-five commits, and
+ * scheduled jobs, structured logging and backups. Twenty-six commits, and
  * every item the old entry listed under "next" is done.
  *
  * Rewritten from the repository. The README still opens "Design prototype. No
@@ -32,7 +32,7 @@ export const hotel734: Project = {
     'A hotel booking platform for a Ghanaian hotel — guest site, availability and pricing engine, Paystack payments, and a staff back office — where the hard parts are the ones that must not be wrong twice.',
 
   overview:
-    'A guest books a room or a facility, pays by card or mobile money, and is confirmed by email, SMS or WhatsApp; the front desk sees the booking, checks them in, takes payment, and closes the month with occupancy, ADR and RevPAR. Around 26,500 lines of TypeScript across 169 files, a 20-model Postgres schema, and 405 tests over the arithmetic that must not be wrong: inventory, rates, tax, capacity, permissions and redaction.',
+    'A guest books a room or a facility, pays by card or mobile money, and is confirmed by email, SMS or WhatsApp; the front desk sees the booking, checks them in, takes payment, and closes the month with occupancy, ADR and RevPAR. Around 28,000 lines of TypeScript across 178 files, a 20-model Postgres schema, and 405 tests over the arithmetic that must not be wrong: inventory, rates, tax, capacity, permissions and redaction.',
 
   problem:
     'Two bookings arriving in the same second must not take the same last room. A payment webhook delivered three times must credit once. A guest looking up a reservation must not be able to tell a wrong email from a wrong reference. None of these are visible in a demo, and all of them are expensive in a hotel — which is why most of the work in this repository is in the parts nobody sees.',
@@ -73,6 +73,7 @@ export const hotel734: Project = {
     'Three idempotent scheduled jobs behind a bearer-token endpoint that fails closed when its secret is unset, because the jobs cancel bookings',
     'A Ghana VAT and levy breakdown worked backwards from VAT-inclusive prices, with rates as configuration rather than constants',
     'Structured JSON logging with redaction by key and by shape, a health check that queries the database and answers 503, and a backup script that prints its own restore verification',
+    'Security headers on every response — frame denial, nosniff, a referrer and permissions policy, HSTS in production only — and a preflight command that fails a deploy on the configuration mistakes a build cannot see',
   ],
 
   architecture:
@@ -111,6 +112,12 @@ export const hotel734: Project = {
     },
     {
       challenge:
+        'A Content Security Policy is the strongest header and the one most likely to break checkout: Paystack’s hosted page, its scripts and its redirects all have to survive it, and an untested policy fails in front of a paying guest.',
+      solution:
+        'It ships as Report-Only, with the reasoning written beside it in the config, while every header that cannot break a page — frame denial, nosniff, referrer and permissions policies — is enforced. HSTS is production-only, because pinning HTTPS on localhost breaks development for a year. Enforcing the CSP is a launch task, once the reports show what the real payment flow loads.',
+    },
+    {
+      challenge:
         'The billing document looked like it should be a VAT invoice, and calling it one would have been a compliance claim rather than a feature.',
       solution:
         'It is labelled a statement, on the page itself. Ghana’s e-VAT is a clearance model: an invoice needs GRA VSDC approval and an embedded signature, so a document generated locally cannot be one however correct its arithmetic. The tax breakdown reflects the 2025 Act — the COVID levy gone, the cascade removed — and the tourism levy defaults to zero, because whether this hotel charges it is a question for its accountant.',
@@ -135,12 +142,14 @@ export const hotel734: Project = {
       'Scheduled jobs, confirmations across email, SMS and WhatsApp, policy pages and billing statements',
       'Accessibility and performance pass, error boundaries and loading states, structured logging, health check and backups',
       '32 hotel photographs matched to what each room type actually claims, converted from PNG to JPEG — 75 MB down to 7.8 MB',
+      'Security headers, a Report-Only content security policy, and a preflight check that blocks a deploy missing anything a live booking needs',
     ],
     next: [
       'Launch: production database, Paystack live keys, domain and the first real booking',
+      'Move the content security policy from Report-Only to enforced, once the real payment flow has been observed under it',
       'Legal review of the policy pages, which currently carry a notice saying they have not had one',
     ],
-    updated: '2026-11-19',
+    updated: '2026-11-23',
   },
 
   /**
@@ -253,12 +262,17 @@ export const hotel734: Project = {
       height: 778,
     },
   ],
-  links: {
-    github: 'https://github.com/AdrahSeedorf/734',
-  },
+  // The repository is private — a GitHub link here answered 404 to everyone
+  // but its owner, which is a broken button on a featured project. The note
+  // below renders as "Source withheld" with the reason, instead. If the
+  // repository is made public, restore `github` and delete the note.
+  links: {},
   // Dates are taken from the repository history rather than from memory. For
   // the projects that began as coursework the real start is earlier, but an
   // approximate date nobody can check is worth less than a precise one that
   // anyone can.
   dateStarted: '2026-01',
+
+  publicationNote:
+    'Client work for a hotel that has not launched yet, so the repository is private. The screenshots are from a seeded database with invented guests. I am glad to walk through the code — the booking lock, the payment webhook and the security model — in an interview.',
 };

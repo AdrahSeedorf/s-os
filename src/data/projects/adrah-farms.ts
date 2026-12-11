@@ -27,13 +27,13 @@ export const adrahFarms: Project = {
     'The operating system for a commercial layer poultry farm in Ghana — flocks, feed, health, costing, sales and the public website — built on an append-only ledger so every figure can be reproduced from first principles.',
 
   overview:
-    'ADRAH Farms runs a working poultry business end to end: sites and houses, flock placement and the population ledger, the daily record, rearing and weight sampling, feed and inventory, health programmes and withdrawal periods, flock costing, egg production, biosecurity, procurement, workforce, alerts, sales and dispatch, period reporting, and a public website derived from the farm’s own data. Roughly 80,000 lines of hand-written TypeScript across 392 files and 96 screens, a 59-model schema, and about 1,580 tests over the domain core.',
+    'ADRAH Farms runs a working poultry business end to end: sites and houses, flock placement and the population ledger, the daily record, rearing and weight sampling, feed and inventory, health programmes and withdrawal periods, flock costing, egg production, biosecurity, procurement, workforce, alerts, sales and dispatch, period reporting, and a public website derived from the farm’s own data. Roughly 82,000 lines of hand-written TypeScript across 408 files and 97 screens, a 59-model schema, and about 1,580 tests over the domain core.',
 
   problem:
     'Farm software usually stores the current bird count in a column that someone can edit. Within months that number disagrees with its own mortality history and its own sales records, and at that point nobody can say which is true — every report built on top of it is suspect. The same applies to stock on hand, and to money held as a floating-point number of cedis.',
 
   solution:
-    'Nothing that matters is stored as a mutable figure. Population and stock are the signed sum of an append-only event ledger, so the current number is always reproducible, and a correction is a new adjustment event carrying a reason code and an author rather than an edit to history. Money is whole pesewas throughout. Quantities carry their unit and refuse to cross dimensions. Authorisation is one server-side gate. All four rules are enforced by tests rather than by intention, which is the only version of an architectural rule that survives seventy-three commits of new features.',
+    'Nothing that matters is stored as a mutable figure. Population and stock are the signed sum of an append-only event ledger, so the current number is always reproducible, and a correction is a new adjustment event carrying a reason code and an author rather than an edit to history. Money is whole pesewas throughout. Quantities carry their unit and refuse to cross dimensions. Authorisation is one server-side gate. All four rules are enforced by tests rather than by intention, which is the only version of an architectural rule that survives eighty commits of new features.',
 
   role: 'Sole designer and developer — data model, architecture, security model, implementation and testing.',
 
@@ -67,6 +67,8 @@ export const adrahFarms: Project = {
     'A break-glass password reset for the one account with nobody above it, deliberately unable to create a user or grant a role',
     'A performance budget for the public pages measured as gzipped first-load bytes, enforced as a failing command rather than written down as a promise',
     'A restore check that proves the backup restores into something usable, rather than assuming it does',
+    'Security headers on every response, and every signed-in section protected at the edge as well as on the page, with a test that keeps the protected list complete',
+    'Eight Playwright browser suites that assert real figures rather than that a page rendered, run in CI against a throwaway Postgres on every push',
   ],
 
   architecture:
@@ -105,6 +107,12 @@ export const adrahFarms: Project = {
     },
     {
       challenge:
+        'The edge protection looked finished and was not. The proxy named four paths, two of which did not exist, so twenty-four of the twenty-six signed-in sections relied on their own page check alone. Separately, accounts carried a "must change password" flag that the UI promised and nothing ever checked.',
+      solution:
+        'The proxy now covers every signed-in section, and a test derives the list from the routes on disk so a new section cannot be left out. The password flag is enforced in every guard helper, which sends a flagged account to a change screen before anything else, and a source-reading test fails if anything but the change screen itself calls the one helper that skips the check.',
+    },
+    {
+      challenge:
         'Splitting a cost across flocks by naive division loses money on every split, and the losses accumulate quietly until a report is wrong by an amount nobody can trace.',
       solution:
         'Allocation functions distribute an amount so that the parts always sum exactly to the original, with the remainder assigned deterministically. Money is integer pesewas everywhere, and there is no path in the codebase where a monetary value is a float.',
@@ -112,7 +120,8 @@ export const adrahFarms: Project = {
   ],
 
   lessons: [
-    'Deriving a figure instead of storing it costs a little performance and buys the ability to answer "why is this number what it is" forever. Seventy-three commits later, that decision has not needed revisiting once.',
+    'A flag that nothing reads is a promise, not a feature. Two of the hardening fixes were exactly that — a forced password change no screen enforced, and a pruning job that was named but never built.',
+    'Deriving a figure instead of storing it costs a little performance and buys the ability to answer "why is this number what it is" forever. Eighty commits later, that decision has not needed revisiting once.',
     'A null that means two opposite things is not a modelling shortcut, it is a bug waiting for the branch that reads it the wrong way. Both meanings have to be representable before either is safe.',
     'Software can be arithmetically correct and still say something absurd, and no unit test will tell you. Loading a realistic farm found in one afternoon what a year of green test runs had not.',
     'A feature nobody can find has not been delivered. The owner was right to think it was missing.',
@@ -126,15 +135,17 @@ export const adrahFarms: Project = {
       'Milestones 5 to 9 — rearing and weight sampling, feed and inventory, health programmes and withdrawal periods, flock costing, egg production',
       'Milestones 10 to 13 — biosecurity, procurement, workforce with attendance and incidents, and the owner command centre with a fifteen-rule alert engine',
       'Milestones 14 to 16 — the public website and enquiry inbox, sales from order to dispatch to payment, and period reporting with CSV export',
-      'Milestone 17 — performance budget check, restore drill, grouped navigation, break-glass password recovery, and a permission audit that withdrew one role and closed one cost leak',
+      'Milestone 17 so far — performance budget check, restore drill, grouped navigation, break-glass password recovery, a permission audit that withdrew one role and closed one cost leak, security headers and edge protection for every signed-in section, an enforced forced-password-change, and expiry of old sign-in attempts',
+      'Browser suites made portable — one database guard, a setup script that creates an account per role — and run in CI on every push',
       'A demo farm that builds eighteen months of plausible history on a scratch database, for walking the software before the first chick arrives',
       'About 1,580 tests over the domain core: the ledger, money, units, metrics, RBAC, scoping, navigation and audit',
     ],
     next: [
-      'Finish Milestone 17 — the accessibility pass, and the rest of the security review',
+      'Finish Milestone 17 — the accessibility pass, and sending unhandled errors somewhere a person will see them',
+      'Choose hosting, which unblocks SMS alerts and photo storage for the public site',
       'Milestone 18 — launch, ahead of the first flock',
     ],
-    updated: '2026-11-14',
+    updated: '2026-12-11',
   },
 
   /**

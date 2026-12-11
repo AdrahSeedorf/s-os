@@ -194,3 +194,18 @@ export function NineBoardGlyph(props: GlyphProps) {
     </IconFrame>
   );
 }
+
+/** Hidden Truths — a keyhole in a heart: private things, opened by the right
+ *  people. Shares Final Level's ink so the two read as one lineage. */
+export function HiddenTruthsGlyph(props: GlyphProps) {
+  return (
+    <IconFrame {...props}>
+      <path
+        d="M12 21c-5.2-3.4-9-6.6-9-10.6A4.7 4.7 0 0 1 12 7.6a4.7 4.7 0 0 1 9 2.8c0 4-3.8 7.2-9 10.6z"
+        fill={ink.base}
+      />
+      <circle cx="12" cy="11.6" r="1.9" fill={ink.tint} />
+      <path d="M11.1 12.8h1.8l.7 3.6h-3.2z" fill={ink.tint} />
+    </IconFrame>
+  );
+}
