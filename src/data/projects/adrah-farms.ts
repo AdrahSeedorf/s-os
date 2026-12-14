@@ -24,7 +24,7 @@ export const adrahFarms: Project = {
   desktopShortcut: true,
 
   tagline:
-    'The operating system for a commercial layer poultry farm in Ghana — flocks, feed, health, costing, sales and the public website — built on an append-only ledger so every figure can be reproduced from first principles.',
+    'Farm management for a commercial poultry business in Ghana, built on an append-only ledger so every figure can be reproduced.',
 
   overview:
     'ADRAH Farms runs a working poultry business end to end: sites and houses, flock placement and the population ledger, the daily record, rearing and weight sampling, feed and inventory, health programmes and withdrawal periods, flock costing, egg production, biosecurity, procurement, workforce, alerts, sales and dispatch, period reporting, and a public website derived from the farm’s own data. Roughly 82,000 lines of hand-written TypeScript across 408 files and 97 screens, a 59-model schema, and about 1,580 tests over the domain core.',

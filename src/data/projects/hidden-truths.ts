@@ -26,7 +26,7 @@ export const hiddenTruths: Project = {
   desktopShortcut: false,
 
   tagline:
-    'A private planning and memory app for couples and small groups — AI-assisted date planning, shared memories, letters that unlock on a date — where the database, not the interface, decides who sees what.',
+    'A private app for couples and friends to plan dates and keep memories, where the database decides who sees what.',
 
   overview:
     'Hidden Truths started as the second half of Final Level and became its own product. A space is a couple or a group of friends, and one account can belong to several. Inside a space you plan dates and outings, generate ideas grounded in real places, vote on them, find a day that suits everyone, split the cost, capture photos and video while the date is running, and keep the result as a memory on a shared timeline. Around 36,000 lines of TypeScript across 262 files and 33 screens, 13,600 lines of SQL across 32 migrations, and 402 unit tests plus twelve SQL suites that run against the real access policies.',

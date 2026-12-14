@@ -32,7 +32,7 @@ export const finalLevel: Project = {
   desktopShortcut: false,
 
   tagline:
-    'A cinematic narrative web application — puzzle sequence, story reveal and a replayable journey — deployed privately behind a middleware access gate that protects the media as well as the pages.',
+    'A cinematic puzzle-and-story web app, deployed privately behind a middleware gate that protects its media as well as its pages.',
 
   overview:
     'Final Level is a single-page experience that moves through a sequence of distinct screens: a welcome, a journey map, five puzzle challenges, a decryption chamber, a story sequence, and an unlocked second half containing a memory archive. Around 6,000 lines of React and TypeScript across 52 files, with animated transitions between every screen, layered audio, and progress saved across visits. It ends by handing off to Hidden Truths, a separate application with its own entry here, and it is deployed, because the person it was made for needed to open it on her own device — which is what made the access gate necessary.',

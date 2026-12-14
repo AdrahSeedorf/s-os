@@ -64,6 +64,26 @@ describe('content integrity', () => {
     }
   });
 
+  // The tagline is the search subtitle, the card line and the link-preview
+  // description — the one sentence a skimming reader actually reads. Every
+  // entry had drifted to 30–40 words before this limit existed.
+  it('keeps every tagline to twenty words', () => {
+    for (const project of getProjects()) {
+      const words = project.tagline.trim().split(/\s+/).length;
+      expect(words, `${project.id}: ${words} words`).toBeLessThanOrEqual(20);
+    }
+  });
+
+  // Text pasted through the wrong encoding turns an em dash into "â€”" or a
+  // bare "â" followed by control characters. It happened once, in the S-OS
+  // entry, and was live on the site.
+  it('contains no mis-encoded characters', () => {
+    const mojibake = /[Â-Ãâ][\u0080-¿]/;
+    for (const project of getProjects()) {
+      expect(JSON.stringify(project), project.id).not.toMatch(mojibake);
+    }
+  });
+
   it('requires alt text on every screenshot', () => {
     for (const project of getProjects()) {
       for (const screenshot of project.screenshots) {

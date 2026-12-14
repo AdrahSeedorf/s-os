@@ -20,7 +20,7 @@ export const evNetworkToolkit: Project = {
   desktopShortcut: true,
 
   tagline:
-    'A C++17 engine for routing agents across a network where they compete for limited capacity, trading a scarce resource against time — proven domain-agnostic by running the same code over EV charging and over truck drivers under fatigue law.',
+    'A C++17 engine routing agents that compete for scarce capacity, proven domain-agnostic on EV charging and on fatigue-limited truck drivers.',
 
   overview:
     'Where should an electric vehicle charge, and where should the next charging station go, when the answer depends not only on distance and price but on how many other vehicles had the same idea? The toolkit answers both over one network model: five routing planners, a discrete-event simulator with queues that drain, and congestion-aware siting. Everything the engine needs to know about what kind of agent it is routing passes through a single Domain interface — which is how the same code now also routes heavy-vehicle drivers under the Heavy Vehicle National Law across the Hume corridor’s real rest areas. Around 7,700 lines of C++ and 105 tests.',

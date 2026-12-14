@@ -20,7 +20,7 @@ export const libraryManagement: Project = {
   desktopShortcut: true,
 
   tagline:
-    'A first-year Java assignment treated as legacy code: eleven defects, each reproduced by running the program before it was fixed, each pinned by a regression test.',
+    'A first-year Java assignment treated as legacy code: eleven defects reproduced, fixed and pinned by regression tests.',
 
   overview:
     'A console application managing a book catalogue, a patron register, loans and a reservation queue, persisted to CSV. The application itself is modest. What the repository documents is the repair: every defect was found by compiling and running the program rather than by reading it, each one has a test that fails against the original commit, and the history carries one commit per fix explaining the failure it caused rather than the line it changed. Against the original commit 8 of 36 shell cases passed; against the current code all 41 JUnit tests pass.',

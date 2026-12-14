@@ -33,7 +33,7 @@ export const capstone: Project = {
   desktopShortcut: false,
 
   tagline:
-    'A web platform for running final-year computer science projects end to end — clients submitting work, projects allocated to student groups, supervisors evaluating them. Delivered to a sponsor by a team of four across a full agile engagement.',
+    'A platform that runs final-year computer science projects end to end, delivered to a sponsor by a team of four.',
 
   overview:
     'The sponsor coordinates final-year projects between four groups of people who barely overlap: external clients who propose the work, student teams who deliver it, supervisors who assess them, and coordinators who run the unit. The system models all four as first-class roles, each with its own authenticated dashboard, over a 39-model schema covering proposals, expressions of interest, group formation, presentations, peer review and marking. Roughly 25,000 lines of TypeScript, 348 commits, delivered from requirements gathering through to final handover.',

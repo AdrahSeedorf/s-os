@@ -29,7 +29,7 @@ export const hotel734: Project = {
   desktopShortcut: true,
 
   tagline:
-    'A hotel booking platform for a Ghanaian hotel — guest site, availability and pricing engine, Paystack payments, and a staff back office — where the hard parts are the ones that must not be wrong twice.',
+    'Booking and back office for an Accra hotel, with Paystack payments — and no room oversold or payment credited twice.',
 
   overview:
     'A guest books a room or a facility, pays by card or mobile money, and is confirmed by email, SMS or WhatsApp; the front desk sees the booking, checks them in, takes payment, and closes the month with occupancy, ADR and RevPAR. Around 28,000 lines of TypeScript across 178 files, a 20-model Postgres schema, and 405 tests over the arithmetic that must not be wrong: inventory, rates, tax, capacity, permissions and redaction.',
