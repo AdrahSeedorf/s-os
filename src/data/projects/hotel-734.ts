@@ -177,7 +177,7 @@ export const hotel734: Project = {
       src: '/projects/hotel-734/room-detail.png',
       alt: 'The Deluxe King page with a large photograph of the room and two smaller images of the bathroom and an alternative aspect, above the rate and a check-availability action.',
       caption:
-        'Thirty-two photographs, matched to what each room type actually claims — no bath shot on a room advertised as shower-only.',
+        'Thirty-two generated images, matched to what each room type actually claims — no bath shot on a room advertised as shower-only. They stand in for photography that does not exist yet, and the hotel they depict is a design exercise rather than a building.',
       width: 1470,
       height: 806,
     },

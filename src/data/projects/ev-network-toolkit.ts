@@ -111,7 +111,7 @@ export const evNetworkToolkit: Project = {
       src: '/projects/ev-network-toolkit/sydney-real-map.svg',
       alt: '227 OpenStreetMap charging stations across greater Sydney, coloured by peak charger load, with 11 candidate sites marked as hollow rings.',
       caption:
-        'The real Sydney network, ingested from OpenStreetMap and OSRM. The hollow rings are candidate sites the toolkit is being asked to rank.',
+        'The real Sydney network, ingested from OpenStreetMap and OSRM. The hollow rings are candidate sites the toolkit is being asked to rank. Map data © OpenStreetMap contributors, available under the Open Database Licence.',
       width: 1000,
       height: 720,
     },
@@ -119,7 +119,7 @@ export const evNetworkToolkit: Project = {
       src: '/projects/ev-network-toolkit/hume-map.svg',
       alt: "The Hume corridor from Sydney to Melbourne, with each town's charger load. Goulburn, Yass and Albury are darkest, at full utilisation.",
       caption:
-        'The second domain runs the same engine over this corridor — truck drivers under the Heavy Vehicle National Law, stopping at 40 real rest areas.',
+        'The second domain runs the same engine over this corridor — truck drivers under the Heavy Vehicle National Law, stopping at 40 real rest areas. Map data © OpenStreetMap contributors, available under the Open Database Licence.',
       width: 1000,
       height: 720,
     },
