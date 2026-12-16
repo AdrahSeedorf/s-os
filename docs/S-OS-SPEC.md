@@ -72,8 +72,8 @@ Author: technical partner notes for Seedorf Obeng-Mireku
    interfaces worth capturing; Nine-Board is the first candidate for a
    recording, and later for the WebAssembly demo variant its own roadmap lists.
 8. **ICT diploma scan** — declared as a document with no file behind it.
-9. ~~S-OS specification PDF~~ — done, generated from this file by
-   `npm run docs:spec`.
+9. ~~S-OS specification PDF~~ — withdrawn at launch. This is a planning document,
+   so it stays in the repository and is no longer offered on the site.
 
 Dates for 734, Library Management and Nine-Board are taken from repository
 history rather than from memory. For the two that began as coursework the true

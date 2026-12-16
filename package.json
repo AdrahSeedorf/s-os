@@ -7,7 +7,6 @@
     "audit:contrast": "python3 tools/audit/contrast.py",
     "build": "next build",
     "dev": "next dev",
-    "docs:spec": "python3 tools/docs/build_spec.py",
     "fonts:sync": "cp node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2 public/fonts/inter-latin-variable.woff2 && cp node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2 public/fonts/jetbrains-mono-latin-variable.woff2",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

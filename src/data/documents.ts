@@ -45,16 +45,4 @@ export const documents: readonly PortfolioDocument[] = [
     sizeBytes: 300_635,
     updated: '2024-09',
   },
-  {
-    id: 's-os-specification',
-    name: 'S-OS Product Specification',
-    fileName: 'S-OS-Specification.pdf',
-    kind: 'architecture',
-    description:
-      'Product specification and implementation plan for S-OS: scope, architecture and roadmap.',
-    relatedProjectId: 's-os',
-    src: '/documents/s-os-specification.pdf',
-    sizeBytes: 90_066,
-    updated: '2026-08',
-  },
 ];

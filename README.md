@@ -65,7 +65,7 @@ src/
 ├── components/   Shared UI primitives and brand assets
 ├── styles/       Design tokens
 └── types/
-tools/            Resume and specification builders, contrast audit
+tools/            Resume builder, contrast audit
 ```
 
 ## Assets & licensing
