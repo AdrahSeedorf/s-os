@@ -15,8 +15,8 @@ export const documents: readonly PortfolioDocument[] = [
     kind: 'resume',
     description: 'Curriculum vitae — software engineering internship and graduate roles.',
     src: '/documents/seedorf-obeng-mireku-resume.pdf',
-    sizeBytes: 21_382,
-    updated: '2026-08',
+    sizeBytes: 22_090,
+    updated: '2026-12',
   },
   {
     // The same words, rendered plainly.
@@ -32,8 +32,8 @@ export const documents: readonly PortfolioDocument[] = [
     description:
       'The same resume in a single-column layout, for application forms that parse the file automatically.',
     src: '/documents/seedorf-obeng-mireku-resume-ats.pdf',
-    sizeBytes: 10_053,
-    updated: '2026-08',
+    sizeBytes: 10_748,
+    updated: '2026-12',
   },
   {
     id: 'diploma-ict',

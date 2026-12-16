@@ -10,8 +10,11 @@ Projects appear as installed programs. Skills appear as system capabilities. The
 
 ## Status
 
-**Milestone 0 — Foundation.** Toolchain, design tokens and base UI primitives.
-`/` currently renders a design-system review page; it becomes the desktop shell in Milestone 5.
+**Version 1.0.** The desktop, window manager, filesystem, terminal, search, Recruiter Mode and
+mobile shell are built, with nine projects installed and 442 tests.
+
+`/` boots the operating system. `/recruiter` and `/projects` are plain, server-rendered pages
+with the same content, for anyone who would rather just read.
 
 ## Stack
 
@@ -62,7 +65,7 @@ src/
 ├── components/   Shared UI primitives and brand assets
 ├── styles/       Design tokens
 └── types/
-tools/installer/  Dev-only Project Installer (Milestone 14)
+tools/            Resume and specification builders, contrast audit
 ```
 
 ## Assets & licensing
@@ -72,3 +75,7 @@ S-OS takes design inspiration from the Windows 7 era but contains **no Microsoft
 ## Environment
 
 Copy `.env.example` to `.env.local`. Server-only secrets must never carry the `NEXT_PUBLIC_` prefix.
+
+On the live deployment, set `NEXT_PUBLIC_SITE_URL` to the real domain and
+`NEXT_PUBLIC_ALLOW_INDEXING=true` for Production only. Both are read at build time, so changing
+either needs a redeploy.

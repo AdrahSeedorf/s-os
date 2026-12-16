@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildFileSystem } from '@/lib/content/filesystem';
-import { getSnapshot, resetContentSnapshot, setContentSnapshot } from '@/lib/content';
+import { getProjects, getSnapshot, resetContentSnapshot, setContentSnapshot } from '@/lib/content';
 import { commandNames, commands, findCommand } from './commands';
 import { parse, tokenise } from './parser';
 import { commonPrefix, complete, execute } from './session';
@@ -104,11 +104,13 @@ describe('content commands', () => {
   });
 
   it('projects filters by status', () => {
-    // S-OS is in development, so a stable filter that still lists it would
-    // mean the filter is being ignored rather than applied.
+    // Compared against the registry rather than named projects: a project
+    // changing status is news, not a broken filter.
     const output = textOf('projects stable');
-    expect(output).toContain('LibraryManager.jar');
-    expect(output).not.toContain('S-OS.exe');
+    for (const project of getProjects()) {
+      if (project.status === 'stable') expect(output).toContain(project.executable);
+      else expect(output).not.toContain(project.executable);
+    }
   });
 
   it('projects reports an unknown status rather than showing everything', () => {

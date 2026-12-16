@@ -28,8 +28,9 @@ CONTACT = [
 
 SUMMARY = (
     "Computer Science student at Western Sydney University who builds interactive software with "
-    "real state and real edge cases — a browser-based desktop environment, an event-sourced farm "
-    "platform, and a C++ routing engine with a discrete-event simulator. Comfortable designing a "
+    "real state and real edge cases — a launched private app, a "
+    "browser-based desktop environment, an event-sourced farm platform, and a C++ routing engine. "
+    "Comfortable designing a "
     "data model first, enforcing architectural rules with tests, and working in code I did not "
     "write. Seeking software engineering internship and graduate roles."
 )
@@ -58,7 +59,25 @@ EDUCATION = [
 
 # Ordered by how much they demonstrate, not by recency. A reviewer who reads
 # only the first entry should still have seen the strongest evidence.
+#
+# Adrah leads because it is the one a reviewer can open: launched, on its own
+# domain.
 PROJECTS = [
+    {
+        "name": "Adrah — Private App for Couples and Friends",
+        "stack": "TypeScript · Next.js · React · Supabase · PostgreSQL · Tailwind · Claude API",
+        "link": "adrah.app",
+        "url": "https://adrah.app",
+        "points": [
+            "Designed, built and launched an app where couples and friends plan dates, keep memories "
+            "and write letters that open on a chosen day. Live, invite-only.",
+            "Put authorisation in the database: row-level security on every table fails closed, and a "
+            "sealed letter's words cannot be fetched before its date.",
+            "Reviewed its security and fixed what I found: leaked join links, uncapped AI spend, and "
+            "sign-in requests that could flood someone else's inbox.",
+            "Added Claude-generated date ideas, capped per account. 417 unit tests and 12 SQL suites.",
+        ],
+    },
     {
         "name": "S-OS — Portfolio as an Operating System",
         "stack": "TypeScript · Next.js · React · Zustand · Tailwind · Vitest",
@@ -196,11 +215,6 @@ SKILLS = [
         "Software architecture, event sourcing, algorithms and search, working with legacy code, "
         "secure defaults",
     ),
-]
-
-ADDITIONAL = [
-    ("Languages", "English, French, Akan"),
-    ("Interests", "Reading, soccer, music, cooking"),
 ]
 
 PORTFOLIO_NOTE = (

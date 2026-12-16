@@ -87,15 +87,3 @@ That last group are content rules, not type rules — they live in `lib/content/
 **Skill levels are claims you could defend in an interview.** An inflated "Experienced" collapses under the first technical question. An honest "Learning" next to a shipped project reads as self-aware.
 
 **Restrictions are modelled, not hidden.** If a project can't be published, set `publicationNote`. The application shows the restriction and suppresses the source and demo actions. Don't solve a restriction by quietly deleting the project. If only the source is private and the project is live, use `sourceNote` instead, which keeps the demo and videos.
-
----
-
-## Outstanding placeholders
-
-Search this folder for `PLACEHOLDER` and `PENDING`. Current gaps are tracked in `docs/S-OS-SPEC.md` §1.4:
-
-- Capstone: scope, team, role, and whether it may be published at all
-- Date Generator and Hotel System: stack and completeness
-- GitHub, LinkedIn, public email
-- Skill level confirmation
-- Resume, avatar, and all project screenshots

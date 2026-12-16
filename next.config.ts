@@ -42,8 +42,9 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // The Demo Viewer embeds project demos, so we cannot use DENY. SAMEORIGIN plus a
-  // frame-ancestors policy stops S-OS itself being framed by anyone else.
+  // SAMEORIGIN plus a frame-ancestors policy stops S-OS being framed by anyone
+  // else. The policy stays this narrow on purpose: these directives cannot break
+  // a page, where a script policy would need a nonce on every static route.
   async headers() {
     return [
       {
@@ -52,6 +53,10 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+          },
           {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',

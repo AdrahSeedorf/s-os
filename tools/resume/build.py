@@ -135,10 +135,12 @@ class Sheet:
         indent: float = 0.0,
     ) -> None:
         font = font or self.regular
-        self.c.setFillColor(colour)
-        self.c.setFont(font, size)
         for line in self.wrap(text, font, size, self.width - indent):
             self.need(leading)
+            # Set per line: a page break resets the canvas font, so setting it
+            # once left the rest of a split block in 12pt Helvetica.
+            self.c.setFillColor(colour)
+            self.c.setFont(font, size)
             self.c.drawString(self.margin + indent, self.y - size, line)
             self.y -= leading
 
@@ -152,9 +154,10 @@ class Sheet:
         # parser as "(cid:127)" and turns every achievement into noise. The
         # plain build uses a hyphen, which every encoding agrees about.
         self.c.drawString(self.margin + 1.5, self.y - size, "\u2022" if self.branded else "-")
-        self.c.setFillColor(TEXT)
         for line in lines:
             self.need(leading)
+            self.c.setFillColor(TEXT)
+            self.c.setFont(self.regular, size)
             self.c.drawString(self.margin + indent, self.y - size, line)
             self.y -= leading
 
@@ -345,22 +348,6 @@ def body(s: Sheet) -> None:
             c.setFillColor(TEXT)
             c.drawString(s.margin + (indent if j == 0 else indent), s.y - 9.0, line)
             s.y -= 11.8
-
-    s.section("Additional")
-    for label, values in C.ADDITIONAL:
-        s.need(12)
-        c = s.c
-        c.setFont(s.semibold, 9.0)
-        c.setFillColor(TEXT)
-        heading = f"{label}: "
-        c.drawString(s.margin, s.y - 9.0, heading)
-        indent = c.stringWidth(heading, s.semibold, 9.0)
-        c.setFont(s.regular, 9.0)
-        for j, line in enumerate(s.wrap(values, s.regular, 9.0, s.width - indent)):
-            if j:
-                s.need(11.6)
-            c.drawString(s.margin + indent, s.y - 9.0, line)
-            s.y -= 11.6
 
 
 def build(path: str, *, branded: bool) -> str:

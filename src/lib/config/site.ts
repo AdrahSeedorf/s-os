@@ -15,7 +15,7 @@ export const site = {
   // Set once the domain is registered; used for canonical URLs and OG images.
   url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'http://localhost:3000',
   locale: 'en_AU',
-  version: '0.1.0',
+  version: '1.0.0',
 } as const;
 
 export type Site = typeof site;
