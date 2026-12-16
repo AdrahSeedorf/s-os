@@ -16,6 +16,10 @@ NAME = "Seedorf Obeng-Mireku"
 TITLE = "Software Engineer"
 LOCATION = "Sydney, NSW, Australia"
 
+# Set on the title line rather than in CONTACT: a fourth item runs that line
+# off the page.
+PORTFOLIO = ("seedorf.dev", "https://seedorf.dev")
+
 CONTACT = [
     ("Email", "seedorfobengmireku7@gmail.com", "mailto:seedorfobengmireku7@gmail.com"),
     ("GitHub", "github.com/AdrahSeedorf", "https://github.com/AdrahSeedorf"),
@@ -27,20 +31,20 @@ CONTACT = [
 ]
 
 SUMMARY = (
-    "Computer Science student at Western Sydney University who builds interactive software with "
+    "Computer Science graduate of Western Sydney University who builds interactive software with "
     "real state and real edge cases — a launched private app, a "
     "browser-based desktop environment, an event-sourced farm platform, and a C++ routing engine. "
     "Comfortable designing a "
     "data model first, enforcing architectural rules with tests, and working in code I did not "
-    "write. Seeking software engineering internship and graduate roles."
+    "write. Seeking graduate software engineering roles and internships."
 )
 
 EDUCATION = [
     {
         "institution": "Western Sydney University",
-        "qualification": "Bachelor of Science (Computer Science)",
+        "qualification": "Bachelor of Computer Science",
         "location": "Parramatta, NSW",
-        "dates": "Expected January 2027",
+        "dates": "2024 – 2026",
         "points": [
             "Coursework: Data Structures and Algorithms, Object-Oriented Programming, "
             "Database Design and Development, Computer Networks, Systems Analysis and Design, "
@@ -60,8 +64,7 @@ EDUCATION = [
 # Ordered by how much they demonstrate, not by recency. A reviewer who reads
 # only the first entry should still have seen the strongest evidence.
 #
-# Adrah leads because it is the one a reviewer can open: launched, on its own
-# domain.
+# Adrah leads because it is a launched product on its own domain.
 PROJECTS = [
     {
         "name": "Adrah — Private App for Couples and Friends",
@@ -81,15 +84,15 @@ PROJECTS = [
     {
         "name": "S-OS — Portfolio as an Operating System",
         "stack": "TypeScript · Next.js · React · Zustand · Tailwind · Vitest",
-        "link": "github.com/AdrahSeedorf/s-os",
-        "url": "https://github.com/AdrahSeedorf/s-os",
+        "link": "seedorf.dev",
+        "url": "https://seedorf.dev",
         "points": [
             "Built a browser-based desktop environment where projects are installed programs: "
             "a window manager with independent lifecycle, focus and z-ordering, drag and resize, "
             "and full keyboard operation including moving and resizing without a mouse.",
             "Wrote the window geometry, stack ordering, command interpreter and content "
             "validation as pure logic with no React or DOM dependency, making each unit-testable "
-            "in isolation. 357 tests across the system.",
+            "in isolation. 444 tests across the system.",
             "Held window state in a selector-subscribed store and applied drag as a transform, "
             "committing to state only on release — a drag re-renders one window rather than every "
             "consumer at 60fps.",
@@ -111,8 +114,8 @@ PROJECTS = [
             "Led a team of four delivering a role-based platform to an external sponsor, replacing a "
             "legacy system their own security team had partly taken offline. Ran requirements "
             "gathering, client review meetings and final handover under an agile process.",
-            "Largest contributor to the repository with 124 of its 348 commits, across ~25,000 lines "
-            "of TypeScript and a 39-model schema.",
+            "One of three principal contributors, with 124 commits across all branches of a "
+            "~25,000-line TypeScript codebase and a 39-model schema.",
             "Owned the supervisor module end to end — evaluation, peer-review matrix, presentation "
             "marking and team management — deriving each student's contribution share from live "
             "matrix scores and guarding the supervisor override against totals exceeding 100%.",
@@ -127,7 +130,7 @@ PROJECTS = [
         "link": "github.com/AdrahSeedorf/farm",
         "url": "https://github.com/AdrahSeedorf/farm",
         "points": [
-            "Designed a 30-model schema for a commercial layer farm in which flock population and "
+            "Designed a 59-model schema for a commercial layer farm in which flock population and "
             "stock are derived from an append-only event ledger rather than stored, so every "
             "figure is reproducible and a correction is a new event carrying a reason code and an "
             "author instead of an edit to history.",
@@ -142,7 +145,7 @@ PROJECTS = [
             "cross-dimension conversion.",
             "Kept the domain core free of species nouns — organisation, site, production unit, "
             "animal group — so supporting a second species is configuration rather than a "
-            "migration. 135 tests enforce the architectural rules.",
+            "migration. About 1,580 tests cover the domain core.",
         ],
     },
     {

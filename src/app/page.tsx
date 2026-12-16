@@ -1,6 +1,11 @@
+import type { Metadata } from 'next';
+import { site } from '@/lib/config/site';
 import { BootManager } from '@/os/boot/BootManager';
 import { MonitorFrame } from '@/os/shell/MonitorFrame';
 import { Shell } from '@/os/shell/Shell';
+
+// Deep links such as /?app=recruiter are the same page, so they share one URL.
+export const metadata: Metadata = { alternates: { canonical: site.url } };
 
 /**
  * S-OS.

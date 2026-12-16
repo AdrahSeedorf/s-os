@@ -15,7 +15,7 @@ Author: technical partner notes for Seedorf Obeng-Mireku
 | **Owner**        | Seedorf Obeng-Mireku                                                                                             |
 | **Title**        | Software Engineer                                                                                                |
 | **Location**     | Sydney, NSW — open to remote, relocation, visa sponsorship                                                       |
-| **Education**    | BSc Computer Science, Western Sydney University — expected Jan 2027<br>Diploma in ICT, WSU International College |
+| **Education**    | Bachelor of Computer Science, Western Sydney University — completed 2026<br>     Diploma in ICT, WSU International College |
 | **Target roles** | Software engineering internships and new-grad positions                                                          |
 | **Experience**   | No industry internships yet — university and personal projects only                                              |
 | **Interests**    | Interactive software, application security, legal/compliance side of technology                                  |

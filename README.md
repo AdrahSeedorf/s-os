@@ -11,7 +11,7 @@ Projects appear as installed programs. Skills appear as system capabilities. The
 ## Status
 
 **Version 1.0.** The desktop, window manager, filesystem, terminal, search, Recruiter Mode and
-mobile shell are built, with nine projects installed and 442 tests.
+mobile shell are built, with nine projects installed and 444 tests.
 
 `/` boots the operating system. `/recruiter` and `/projects` are plain, server-rendered pages
 with the same content, for anyone who would rather just read.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { AVAILABILITY_LABEL } from '@/types/content';
 import { render, screen, within } from '@testing-library/react';
 import { RecruiterApp } from './RecruiterApp';
 import { AboutApp } from './AboutApp';
@@ -51,7 +52,7 @@ describe('Recruiter Mode', () => {
 
   it('states availability up front', () => {
     render(<RecruiterApp />);
-    expect(screen.getByText(/seeking internship/i)).toBeInTheDocument();
+    expect(screen.getByText(AVAILABILITY_LABEL[getProfile().availability])).toBeInTheDocument();
   });
 
   it('shows the professional summary', () => {
@@ -96,7 +97,7 @@ describe('Recruiter Mode', () => {
     // Appears twice by design — once in the at-a-glance strip and once in the
     // Education section — so this asserts presence, not uniqueness.
     expect(screen.getAllByText(/Western Sydney University/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Bachelor of Science/)).toBeInTheDocument();
+    expect(screen.getByText('Bachelor of Computer Science')).toBeInTheDocument();
   });
 });
 

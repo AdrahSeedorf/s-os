@@ -13,14 +13,14 @@ export const profile: Profile = {
   displayName: 'Seedorf',
   title: 'Software Engineer',
   location: 'Sydney, NSW, Australia',
-  availability: 'seeking-internship',
+  availability: 'seeking-graduate',
   workRights: 'Open to remote, relocation and visa-sponsored roles.',
 
   summary:
-    'Computer Science student at Western Sydney University building interactive software, with a particular interest in how applications are secured and governed. Currently seeking software engineering internships and graduate roles.',
+    'Computer Science graduate of Western Sydney University building interactive software, with a particular interest in how applications are secured and governed. Currently seeking graduate software engineering roles and internships.',
 
   bio: [
-    'I am a Ghanaian software developer based in Sydney, finishing a Bachelor of Computer Science at Western Sydney University.',
+    'I am a Ghanaian software developer based in Sydney, with a Bachelor of Computer Science from Western Sydney University.',
     'What I enjoy most is interactive software — interfaces with real state, real behaviour and real edge cases, rather than pages that only display information. S-OS, the operating system you are currently using, is the clearest example: a window manager, a virtual filesystem and a command interpreter, built to hold the rest of my work.',
     'Alongside building software I am drawn to securing it, and to the legal and compliance questions that sit around it — privacy, licensing and the rules that decide what a system is allowed to do with data.',
   ],
@@ -57,9 +57,11 @@ export const profile: Profile = {
     {
       id: 'degree-start',
       date: '2024-02',
-      title: 'Began the Bachelor of Computer Science',
+      // The year only: the completion month is not recorded here yet.
+      endDate: '2026',
+      title: 'Bachelor of Computer Science, completed',
       detail:
-        'Started the degree while the diploma was still running, concentrating in systems programming.',
+        'Started while the diploma was still running, concentrated in systems programming, and finished at Western Sydney University in 2026.',
     },
     {
       id: 'first-java',
@@ -96,12 +98,6 @@ export const profile: Profile = {
       detail:
         'The private app for couples and friends, first called Hidden Truths, launched at adrah.app under its new name. Invite-only for now.',
     },
-    {
-      id: 'graduation',
-      date: '2027-01',
-      title: 'Graduation, expected',
-      detail: 'Bachelor of Science in Computer Science, Western Sydney University.',
-    },
   ],
 
   email: 'seedorfobengmireku7@gmail.com',
@@ -125,9 +121,9 @@ export const profile: Profile = {
  * Empty, on purpose.
  *
  * There is no industry experience yet, and padding this with coursework
- * dressed up as employment is the single most common way a student CV loses
+ * dressed up as employment is the single most common way a graduate CV loses
  * credibility. The Experience application renders an honest empty state and
- * points at Projects, which is the stronger evidence for a student anyway.
+ * points at Projects, which is the stronger evidence for a new graduate anyway.
  */
 export const experience: readonly Experience[] = [];
 
@@ -135,11 +131,11 @@ export const education: readonly Education[] = [
   {
     id: 'wsu-bsc',
     institution: 'Western Sydney University',
-    qualification: 'Bachelor of Science (Computer Science)',
+    qualification: 'Bachelor of Computer Science',
     location: 'Sydney, NSW',
     startDate: '2024-02',
-    endDate: '2027-01',
-    expected: true,
+    endDate: '2026',
+    expected: false,
     highlights: [
       'Coursework includes Data Structures and Algorithms, Object-Oriented Programming, Database Design and Development, Computer Networks, and Systems Analysis and Design.',
       'Concentration: Systems Programming.',

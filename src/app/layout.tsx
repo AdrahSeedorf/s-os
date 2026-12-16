@@ -42,11 +42,9 @@ export const metadata: Metadata = {
     title: `${site.owner} — ${site.title}`,
     description: site.description,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${site.owner} — ${site.title}`,
-    description: site.description,
-  },
+  // Title, description and image are left out so each page's own openGraph
+  // fills them. Set here, they would label every page as the home page.
+  twitter: { card: 'summary_large_image' },
   // Noindex until explicitly allowed. See allowIndexing for why the default
   // matters more than the feature.
   robots: allowIndexing

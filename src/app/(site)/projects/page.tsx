@@ -1,12 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { openGraphFor } from '@/lib/config/openGraph';
 import { site } from '@/lib/config/site';
 import { getProfile, getProjectsGroupedByCategory, getSkillsForProject } from '@/lib/content';
 import { PROJECT_STATUS_LABEL } from '@/types/content';
 
+const description = `Software projects by ${getProfile().name} — ${getProfile().title} in ${getProfile().location}.`;
+
 export const metadata: Metadata = {
   title: 'Projects',
-  description: `Software projects by ${getProfile().name} — ${getProfile().title} in ${getProfile().location}.`,
+  description,
+  openGraph: openGraphFor({
+    title: `Projects — ${getProfile().name}`,
+    description,
+    path: '/projects',
+  }),
   alternates: { canonical: `${site.url}/projects` },
 };
 

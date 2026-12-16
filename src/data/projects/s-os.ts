@@ -114,7 +114,7 @@ export const sOs: Project = {
       'Milestone 16 — synthesised sound design and the Settings application',
       'The monitor bezel, the error pages as system dialogs, and a privacy page written from the code and pinned by a test that fails if any analytics or cookie write appears in the source',
       'Two audiences the shell actually arranges itself around — a recruiter gets the shortlist and the summary, a guest gets the whole disk and the engineering — with a test that fails if either one can reach something the other cannot',
-      '442 tests, including an axe-core sweep of every screen and a contrast audit that composites translucent surfaces',
+      '444 tests, including an axe-core sweep of every screen and a contrast audit that composites translucent surfaces',
     ],
     next: [
       'Playwright tests for the recruiter, explorer and keyboard-only journeys',

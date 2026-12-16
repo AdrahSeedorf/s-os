@@ -165,7 +165,7 @@ export const commands: readonly Command[] = [
       if (experience.length === 0) {
         return {
           lines: [
-            line('No industry experience yet — currently studying.'),
+            line('No industry experience yet — degree recently completed.'),
             muted("The projects are the work to judge. Try 'projects'."),
           ],
         };
@@ -458,8 +458,8 @@ export const commands: readonly Command[] = [
           lines: [
             accent('Permission granted.'),
             blank(),
-            line('Seedorf Obeng-Mireku — available for software engineering'),
-            line('internships and graduate roles in Sydney.'),
+            line('Seedorf Obeng-Mireku — available for graduate software'),
+            line('engineering roles and internships in Sydney.'),
             blank(),
             muted("Type 'contact' to make it official."),
           ],

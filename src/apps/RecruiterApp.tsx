@@ -78,7 +78,7 @@ export function RecruiterApp() {
             value={education[0] ? education[0].institution : 'See below'}
           />
           <Stat
-            label="Graduating"
+            label={education[0]?.expected ? 'Graduating' : 'Degree completed'}
             value={education[0]?.endDate ? formatMonth(education[0].endDate) : '—'}
           />
           <Stat label="Projects" value={`${featured.length} featured`} />
@@ -200,7 +200,7 @@ export function RecruiterApp() {
         {experience.length === 0 ? (
           <EmptyState
             title="No industry experience yet."
-            detail="Currently studying. The projects above are the work to judge."
+            detail="Recently completed my degree. The projects above are the work to judge."
           />
         ) : (
           <ul className="flex flex-col gap-3">

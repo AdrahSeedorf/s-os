@@ -232,7 +232,14 @@ def header_branded(s: Sheet) -> None:
 
     c.setFont(s.regular, 9.4)
     c.setFillColor(HexColor("#8ef1ff"))
-    c.drawString(left, top - 13.5, f"{C.TITLE}  ·  {C.LOCATION}")
+    lead = f"{C.TITLE}  ·  {C.LOCATION}  ·  "
+    c.drawString(left, top - 13.5, lead)
+    shown, url = C.PORTFOLIO
+    x = left + c.stringWidth(lead, s.regular, 9.4)
+    c.setFont(s.semibold, 9.4)
+    c.drawString(x, top - 13.5, shown)
+    w = c.stringWidth(shown, s.semibold, 9.4)
+    c.linkURL(url, (x, top - 15.5, x + w, top - 4), relative=0, thickness=0)
 
     # Contact details as one line of real text with live links over it.
     c.setFont(s.regular, 8.5)
@@ -262,7 +269,7 @@ def header_plain(s: Sheet) -> None:
     s.y -= 24
 
     c.setFont(s.regular, 9.6)
-    c.drawString(s.margin, s.y - 10, f"{C.TITLE} | {C.LOCATION}")
+    c.drawString(s.margin, s.y - 10, f"{C.TITLE} | {C.LOCATION} | {C.PORTFOLIO[0]}")
     s.y -= 15
 
     line = " | ".join(shown for _, shown, _ in C.CONTACT)

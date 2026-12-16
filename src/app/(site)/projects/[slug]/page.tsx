@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { VideoFigure } from '@/components/ui/VideoFigure';
 import { notFound } from 'next/navigation';
+import { openGraphFor } from '@/lib/config/openGraph';
 import { site } from '@/lib/config/site';
 import {
   getDemoUrl,
@@ -37,12 +38,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: project.displayName,
     description: project.tagline,
     alternates: { canonical: `${site.url}/projects/${project.id}` },
-    openGraph: {
+    openGraph: openGraphFor({
       title,
       description: project.tagline,
-      url: `${site.url}/projects/${project.id}`,
+      path: `/projects/${project.id}`,
       type: 'article',
-    },
+    }),
   };
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { openGraphFor } from '@/lib/config/openGraph';
 import { site } from '@/lib/config/site';
 import {
   getEducation,
@@ -24,11 +25,11 @@ export const metadata: Metadata = {
   title: 'Professional Overview',
   description: getProfile().summary,
   alternates: { canonical: `${site.url}/recruiter` },
-  openGraph: {
+  openGraph: openGraphFor({
     title: `${getProfile().name} — ${getProfile().title}`,
     description: getProfile().summary,
-    url: `${site.url}/recruiter`,
-  },
+    path: '/recruiter',
+  }),
 };
 
 export default function RecruiterPage() {
@@ -119,8 +120,8 @@ export default function RecruiterPage() {
         <Section title="Experience">
           {experience.length === 0 ? (
             <p className="text-secondary text-[13px] leading-relaxed">
-              No industry experience yet — currently studying. The projects above are the work
-              to judge.
+              No industry experience yet — I recently completed my degree. The projects above
+              are the work to judge.
             </p>
           ) : (
             <ul className="flex flex-col gap-4">
