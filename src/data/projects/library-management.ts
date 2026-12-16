@@ -5,8 +5,8 @@ import type { Project } from '@/types/content';
  *
  * The one project here that is mostly other people's code — or rather, a
  * first-year version of Seedorf's own, treated as legacy. It is the only entry
- * that evidences the part of the job that is repair rather than construction,
- * which is why it earns a featured slot despite being the smallest.
+ * that evidences the part of the job that is repair rather than construction.
+ * It held a featured slot for that reason until Adrah launched and took it.
  */
 export const libraryManagement: Project = {
   id: 'library-management',
@@ -16,7 +16,7 @@ export const libraryManagement: Project = {
   version: '1.0.0',
   status: 'stable',
   category: 'university',
-  featured: true,
+  featured: false,
   desktopShortcut: true,
 
   tagline:

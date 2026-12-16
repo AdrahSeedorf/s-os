@@ -24,8 +24,9 @@ export const adrah: Project = {
   version: '2.0.0',
   status: 'stable',
   category: 'full-stack',
-  featured: false,
-  desktopShortcut: false,
+  // The one project here a visitor can open live, so it earns the shortlist.
+  featured: true,
+  desktopShortcut: true,
 
   tagline:
     'A private app for couples and friends to plan dates and keep memories, where the database decides who sees what.',
