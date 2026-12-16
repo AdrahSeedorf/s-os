@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   getDemoUrl,
@@ -139,6 +140,22 @@ describe('content integrity', () => {
     for (const project of restricted) {
       expect(project.links.github).toBeUndefined();
       expect(project.demo).toBeUndefined();
+      expect(project.videos).toBeUndefined();
+    }
+  });
+
+  it('never links the source of a project whose source is private', () => {
+    for (const project of getProjects()) {
+      if (project.sourceNote) expect(project.links.github, project.id).toBeUndefined();
+    }
+  });
+
+  it('points every video and poster at a file that exists', () => {
+    for (const project of getProjects()) {
+      for (const video of project.videos ?? []) {
+        expect(existsSync(`public${video.src}`), video.src).toBe(true);
+        expect(existsSync(`public${video.poster}`), video.poster).toBe(true);
+      }
     }
   });
 });

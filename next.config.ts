@@ -24,6 +24,24 @@ const nextConfig: NextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 
+  // Adrah was listed as Hidden Truths before it launched. Links already shared
+  // under the old name should still land on it.
+  async redirects() {
+    return [
+      {
+        source: '/projects/hidden-truths',
+        destination: '/projects/adrah',
+        permanent: true,
+      },
+      {
+        source: '/',
+        has: [{ type: 'query', key: 'app', value: 'hidden-truths' }],
+        destination: '/?app=adrah',
+        permanent: true,
+      },
+    ];
+  },
+
   // The Demo Viewer embeds project demos, so we cannot use DENY. SAMEORIGIN plus a
   // frame-ancestors policy stops S-OS itself being framed by anyone else.
   async headers() {

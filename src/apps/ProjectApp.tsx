@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Lock, MonitorPlay } from 'lucide-react';
 import { Badge, Button, GlassPanel, Tabs, type TabDefinition } from '@/components/ui';
+import { VideoFigure } from '@/components/ui/VideoFigure';
 import { ProgramIcon } from '@/components/icons';
 import { getDemoUrl, getProjectById, getSkillsForProject } from '@/lib/content';
 import {
@@ -11,6 +12,7 @@ import {
   PROJECT_CATEGORY_LABEL,
   PROJECT_STATUS_LABEL,
   type Project,
+  type ProjectDemo,
   type ProjectStatus,
 } from '@/types/content';
 import type { BadgeTone } from '@/components/ui';
@@ -74,7 +76,7 @@ export function ProjectApp({ params }: AppProps) {
     {
       id: 'demo',
       label: 'Demo',
-      available: project.demo !== undefined,
+      available: project.demo !== undefined || (project.videos?.length ?? 0) > 0,
       content: <DemoTab project={project} />,
     },
     {
@@ -166,6 +168,11 @@ function ProjectHeader({ project }: { project: Project }) {
             <Lock size={12} aria-hidden="true" />
             Source withheld
           </span>
+        ) : project.sourceNote ? (
+          <span className="text-muted flex items-center gap-1.5 text-[11.5px]">
+            <Lock size={12} aria-hidden="true" />
+            Source private
+          </span>
         ) : null}
       </div>
     </header>
@@ -180,12 +187,21 @@ function ProjectHeader({ project }: { project: Project }) {
  * is the kind of ambiguity that costs credibility the moment it is noticed.
  */
 function DemoTab({ project }: { project: Project }) {
-  const demo = project.demo;
+  return (
+    <div className="flex flex-col gap-6 p-5">
+      {project.demo ? <DemoDetail project={project} demo={project.demo} /> : null}
+      {project.videos?.map((video) => (
+        <VideoFigure key={video.src} video={video} />
+      ))}
+    </div>
+  );
+}
+
+function DemoDetail({ project, demo }: { project: Project; demo: ProjectDemo }) {
   const openApp = useWindowStore((state) => state.openApp);
-  if (!demo) return null;
 
   return (
-    <div className="flex flex-col gap-4 p-5">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="accent">{DEMO_KIND_LABEL[demo.kind]}</Badge>
         {demo.kind === 'live' && !demo.embeddable ? (
@@ -261,6 +277,12 @@ function OverviewTab({ project }: { project: Project }) {
       {project.publicationNote ? (
         <p className="text-status-dev border-status-dev/40 bg-status-dev/5 rounded-r-sm border-l-2 py-2 pl-3 text-[12px] leading-relaxed">
           {project.publicationNote}
+        </p>
+      ) : null}
+
+      {project.sourceNote ? (
+        <p className="text-muted border-glass-border border-l-2 py-2 pl-3 text-[12px] leading-relaxed">
+          {project.sourceNote}
         </p>
       ) : null}
 

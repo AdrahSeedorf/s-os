@@ -87,7 +87,14 @@ export const profile: Profile = {
       date: '2026-08',
       title: 'Four projects at once',
       detail:
-        'ADRAH Farms, the EV Network Toolkit, Hidden Truths and S-OS all began within weeks of each other — a production system for a working farm, a research engine, a private app secured in the database, and the portfolio you are reading this in.',
+        'ADRAH Farms, the EV Network Toolkit, Adrah and S-OS all began within weeks of each other — a production system for a working farm, a research engine, a private app secured in the database, and the portfolio you are reading this in.',
+    },
+    {
+      id: 'adrah-launch',
+      date: '2026-12',
+      title: 'Adrah went live',
+      detail:
+        'The private app for couples and friends, first called Hidden Truths, launched at adrah.app under its new name. Invite-only for now.',
     },
     {
       id: 'graduation',

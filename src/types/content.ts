@@ -193,6 +193,24 @@ export const DEMO_KIND_LABEL: Readonly<Record<ProjectDemo['kind'], string>> = {
   video: 'Screen recording',
 };
 
+/**
+ * A produced video about a project — a launch film, a walkthrough.
+ *
+ * Separate from `ProjectDemo` because it answers a different question. A demo
+ * is how the project can be run; these are shown alongside it, and a project
+ * can have a live site and several videos at once.
+ */
+export interface ProjectVideo {
+  readonly src: string;
+  /** Required: the file is not fetched until play, so without a poster the
+   *  player is a black rectangle. */
+  readonly poster: string;
+  readonly width: number;
+  readonly height: number;
+  readonly title: string;
+  readonly caption: string;
+}
+
 export interface ProjectLinks {
   readonly github?: string;
   readonly docs?: string;
@@ -244,7 +262,7 @@ export interface Project {
   readonly buildLog?: BuildLog;
 
   readonly screenshots: readonly Screenshot[];
-  readonly video?: string;
+  readonly videos?: readonly ProjectVideo[];
   readonly links: ProjectLinks;
 
   /**
@@ -262,6 +280,13 @@ export interface Project {
    * quietly deleting the project.
    */
   readonly publicationNote?: string;
+
+  /**
+   * Set when only the source is private and the project itself is public — a
+   * launched product with a closed repository. Unlike `publicationNote` it
+   * leaves the demo and videos alone.
+   */
+  readonly sourceNote?: string;
 }
 
 // ---------------------------------------------------------------------------

@@ -36,10 +36,10 @@ import {
 } from './glyphs/apps';
 import {
   AdrahFarmsGlyph,
+  AdrahGlyph,
   CapstoneGlyph,
   EvNetworkGlyph,
   FinalLevelGlyph,
-  HiddenTruthsGlyph,
   Hotel734Glyph,
   LibraryGlyph,
   NineBoardGlyph,
@@ -65,7 +65,7 @@ export const iconRegistry: Readonly<Record<string, ComponentType<GlyphProps>>> =
   capstone: CapstoneGlyph,
   'final-level': FinalLevelGlyph,
   'hotel-734': Hotel734Glyph,
-  'hidden-truths': HiddenTruthsGlyph,
+  adrah: AdrahGlyph,
   'adrah-farms': AdrahFarmsGlyph,
   'ev-network': EvNetworkGlyph,
   library: LibraryGlyph,

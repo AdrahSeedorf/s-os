@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { VideoFigure } from '@/components/ui/VideoFigure';
 import { notFound } from 'next/navigation';
 import { site } from '@/lib/config/site';
 import {
@@ -121,6 +122,16 @@ export default async function ProjectPage({ params }: PageProps) {
           </p>
         ) : null}
 
+        {project.sourceNote ? (
+          <p className="text-muted border-glass-border border-l-2 py-2 pl-3 text-[12.5px] leading-relaxed">
+            {project.sourceNote}
+          </p>
+        ) : null}
+
+        {project.videos?.map((video) => (
+          <VideoFigure key={video.src} video={video} />
+        ))}
+
         {/* A recording is worth having on the shareable URL too — but it is
             labelled, and never dressed up as the running application. */}
         {project.demo?.kind === 'video' ? (
@@ -139,7 +150,8 @@ export default async function ProjectPage({ params }: PageProps) {
             </video>
             <figcaption className="text-muted text-[12px] leading-relaxed">
               Screen recording —{' '}
-              {project.demo.caption ?? 'the application running locally, not a live deployment.'}
+              {project.demo.caption ??
+                'the application running locally, not a live deployment.'}
             </figcaption>
           </figure>
         ) : null}

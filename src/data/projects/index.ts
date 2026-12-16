@@ -6,7 +6,7 @@ import { libraryManagement } from './library-management';
 import { hotel734 } from './hotel-734';
 import { nineBoardTicTacToe } from './nine-board-tictactoe';
 import { finalLevel } from './final-level';
-import { hiddenTruths } from './hidden-truths';
+import { adrah } from './adrah';
 import { capstone } from './capstone';
 
 /**
@@ -27,7 +27,7 @@ export const projects: readonly Project[] = [
   capstone,
   evNetworkToolkit,
   hotel734,
-  hiddenTruths,
+  adrah,
   libraryManagement,
   nineBoardTicTacToe,
   finalLevel,

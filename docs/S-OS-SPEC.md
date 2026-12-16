@@ -54,8 +54,9 @@ Author: technical partner notes for Seedorf Obeng-Mireku
 2. ~~Date Generator~~ — resolved as *Final Level*, written from the repository
    and deliberately unpublished: it contains private personal material, so it
    carries a `publicationNote` and no links. The date generator itself has since
-   left that repository for a separate follow-on project, *Hidden Truths*, which
-   has no entry here — so this one took the name of its own repository instead.
+   left that repository for a separate follow-on project, since launched as
+   *Adrah* with its own entry — so this one took the name of its own repository
+   instead.
 3. ~~Hotel System~~ — resolved as *734*, a Next.js 14 design prototype on mock
    data.
 4. ~~GitHub, LinkedIn, public email~~ — done.

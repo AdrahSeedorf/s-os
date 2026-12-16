@@ -10,9 +10,9 @@ import type { Project } from '@/types/content';
  * rather than as an empty row a reader has to interpret.
  *
  * Renamed in October 2026. This entry was called "Hidden Truths" because the
- * two were one repository; they are now two. Hidden Truths is the V2 platform
- * this app hands off to, in its own repository, and it now has its own entry
- * (`hidden-truths.ts`) — so the name belongs to it rather than to V1.
+ * two were one repository; they are now two. The V2 platform took that name
+ * into its own repository, and launched in December 2026 as Adrah
+ * (`adrah.ts`).
  *
  * Rewritten at the same time, because the repository had changed underneath
  * the entry: the AI date planner it used to lead with left for V2, and the app
@@ -35,7 +35,7 @@ export const finalLevel: Project = {
     'A cinematic puzzle-and-story web app, deployed privately behind a middleware gate that protects its media as well as its pages.',
 
   overview:
-    'Final Level is a single-page experience that moves through a sequence of distinct screens: a welcome, a journey map, five puzzle challenges, a decryption chamber, a story sequence, and an unlocked second half containing a memory archive. Around 6,000 lines of React and TypeScript across 52 files, with animated transitions between every screen, layered audio, and progress saved across visits. It ends by handing off to Hidden Truths, a separate application with its own entry here, and it is deployed, because the person it was made for needed to open it on her own device — which is what made the access gate necessary.',
+    'Final Level is a single-page experience that moves through a sequence of distinct screens: a welcome, a journey map, five puzzle challenges, a decryption chamber, a story sequence, and an unlocked second half containing a memory archive. Around 6,000 lines of React and TypeScript across 52 files, with animated transitions between every screen, layered audio, and progress saved across visits. It ends by handing off to Adrah, a separate application with its own entry here, and it is deployed, because the person it was made for needed to open it on her own device — which is what made the access gate necessary.',
 
   problem:
     'Deploying it put real photographs, a video and the narrative itself on a public host. Page-level access checks cannot protect any of that: anything under the public directory is served by the static file handler and never runs application code, so a link to a photo is a link anyone can follow.',

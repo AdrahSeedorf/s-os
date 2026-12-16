@@ -1,26 +1,28 @@
 import type { Project } from '@/types/content';
 
 /**
- * Hidden Truths — the V2 platform Final Level hands off to.
+ * Adrah — the V2 platform Final Level hands off to.
  *
- * Previously left out on the grounds that it was "not described here". That
- * held while it was a scaffold. By December 2026 it is 164 commits, 32
- * migrations and a written security review, and it is the strongest evidence
- * in this portfolio for the security interest the profile claims — so it is
- * described, with the same restriction as Final Level: the source is private
- * and sign-up is invite-only, so there is no link and no demo.
+ * Built as Hidden Truths, renamed and launched at adrah.app on 16 December
+ * 2026. The repository folder and package keep the old name on purpose, so
+ * "hidden-truths" there is this project. Unrelated to ADRAH Farms.
+ *
+ * The site is public and sign-up is invite-only, so a visitor can open the
+ * front door and no further; the two videos show the inside. The source stays
+ * private, hence `sourceNote` rather than `publicationNote`. Everyone in the
+ * videos is invented.
  *
  * Written from the repository (`docs/security.md`, the migrations, the test
  * suites) rather than from `docs/vision.md`, which is a wish list. Everything
  * listed here is built.
  */
-export const hiddenTruths: Project = {
-  id: 'hidden-truths',
-  displayName: 'Hidden Truths',
-  executable: 'HiddenTruths.exe',
-  icon: 'hidden-truths',
-  version: '2.0.0-beta',
-  status: 'beta',
+export const adrah: Project = {
+  id: 'adrah',
+  displayName: 'Adrah',
+  executable: 'Adrah.exe',
+  icon: 'adrah',
+  version: '2.0.0',
+  status: 'stable',
   category: 'full-stack',
   featured: false,
   desktopShortcut: false,
@@ -29,7 +31,7 @@ export const hiddenTruths: Project = {
     'A private app for couples and friends to plan dates and keep memories, where the database decides who sees what.',
 
   overview:
-    'Hidden Truths started as the second half of Final Level and became its own product. A space is a couple or a group of friends, and one account can belong to several. Inside a space you plan dates and outings, generate ideas grounded in real places, vote on them, find a day that suits everyone, split the cost, capture photos and video while the date is running, and keep the result as a memory on a shared timeline. Around 36,000 lines of TypeScript across 262 files and 33 screens, 13,600 lines of SQL across 32 migrations, and 402 unit tests plus twelve SQL suites that run against the real access policies.',
+    'Adrah started as the second half of Final Level, under the name Hidden Truths, and became its own product, live at adrah.app. A space is a couple or a group of friends, and one account can belong to several. Inside a space you plan dates and outings, generate ideas grounded in real places, vote on them, find a day that suits everyone, split the cost, capture photos and video while the date is running, and keep the result as a memory on a shared timeline. Around 37,000 lines of TypeScript across 273 files and 35 screens, 5,000 lines of SQL across 32 migrations, and 417 unit tests plus twelve SQL suites that run against the real access policies.',
 
   problem:
     'Everything the app holds is private by nature: photographs of two people’s life, letters meant to be read years later, and where each of them lives. The realistic threat is not a determined attacker. It is a forwarded join link, a shared laptop, and an AI bill nobody was watching — and an interface that hides a button does nothing about any of them.',
@@ -63,7 +65,7 @@ export const hiddenTruths: Project = {
     'Group planning: voting on ideas, finding a day everyone can make, who is bringing what, and splitting the cost with the fewest repayments to settle up',
     'A date lifecycle from scheduled to running to finished, with photos and video uploaded straight to private storage while it happens',
     'Memories on a shared timeline, with categories, favourites, covers and reflections, and deletion that can be undone for 30 days',
-    'Letters that unlock on a chosen date, with the lock enforced by the database rather than by the screen, and replies and reactions once opened',
+    'Letters that unlock on a chosen date, with the lock enforced by the database rather than by the screen, four writing papers to choose from, and replies and reactions once opened',
     'Long-distance mode with a reunion countdown and each person’s own timezone',
     'Web push notifications, accepted only for the Apple, Google, Mozilla and Microsoft push services',
     'Profile photos with a drag-and-zoom crop, stored privately and shown only to people who share a space',
@@ -90,7 +92,7 @@ export const hiddenTruths: Project = {
       challenge:
         'The SQL test suites were the only thing checking the access policies, and they were going stale silently. One had never been run; another broke when a later migration added a trigger its fixture inserted into.',
       solution:
-        'Each suite now carries a stamp naming the migration it last passed against, and a guard script fails the check when the schema moves past it. All ten suites that existed were then re-run and passed against migration 0030. A test nobody has run since the code changed is a belief, not a test.',
+        'Each suite now carries a stamp naming the migration it last passed against, and a guard script fails the check when the schema moves past it. All twelve suites are now verified against the latest migration, 0032. A test nobody has run since the code changed is a belief, not a test.',
     },
     {
       challenge:
@@ -114,19 +116,47 @@ export const hiddenTruths: Project = {
       'Spaces for groups of friends, join links, member removal and the account boundary',
       'AI date ideas, the date lifecycle, group plans with votes, day polls, bring lists and cost splitting',
       'Web push, profile photos, and a security pass: invite-only sign-up, storage limits enforced by the bucket, security headers',
-      'Twelve SQL suites against the real policies, 402 unit tests, and seventeen guard scripts in one check command',
+      'Twelve SQL suites against the real policies, 417 unit tests, and seventeen guard scripts in one check command',
+      'Launch at adrah.app under the new name, with sign-in email from its own domain, a launch film and a walkthrough',
     ],
     next: [
       'Decide whether any member, or only an owner, may change a space’s settings — the one open item in the security review',
       'Move the remaining service-role usage behind database functions where it can be done without losing behaviour',
     ],
-    updated: '2026-12-11',
+    updated: '2026-12-16',
   },
 
   screenshots: [],
   links: {},
+  demo: {
+    kind: 'live',
+    url: 'https://adrah.app',
+    // It refuses to be framed by anyone, which is right for what it holds.
+    embeddable: false,
+    note: 'Sign-up is invite-only for now, so the live site shows the front door. The two videos below show what is behind it.',
+  },
+  videos: [
+    {
+      src: '/projects/adrah/walkthrough.mp4',
+      poster: '/projects/adrah/walkthrough-poster.jpg',
+      width: 1920,
+      height: 1080,
+      title: 'Walkthrough, 1:31',
+      caption:
+        'What the app does and why: sealed letters the database will not hand over early, the timeline, group plans, and how it was tested. Captions are on screen; the people are invented.',
+    },
+    {
+      src: '/projects/adrah/launch.mp4',
+      poster: '/projects/adrah/launch-poster.jpg',
+      width: 1920,
+      height: 1080,
+      title: 'Launch film, 0:41',
+      caption:
+        'The short version, made for the launch: a message lost in a chat, then written down, sealed and opened on the day chosen for it.',
+    },
+  ],
   dateStarted: '2026-08',
 
-  publicationNote:
-    'Hidden Truths is in private use, sign-up is invite-only, and the repository is private because it was built for a real couple. There is no public demo or source. I am happy to walk through the data model, the row-level security policies and the security review in an interview.',
+  sourceNote:
+    'The app is live, but its repository is private. I am happy to walk through the data model, the row-level security policies and the security review in an interview.',
 };
