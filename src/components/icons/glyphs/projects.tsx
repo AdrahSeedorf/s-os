@@ -48,7 +48,7 @@ export function SosProjectGlyph({ size = 32, title, className }: GlyphProps) {
   );
 }
 
-/** Capstone — a clipboard of tracked students and their placements. */
+/** Capstone — a clipboard of tracked students and their projects. */
 export function CapstoneGlyph(props: GlyphProps) {
   return (
     <IconFrame {...props}>

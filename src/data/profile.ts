@@ -143,7 +143,7 @@ export const education: readonly Education[] = [
     highlights: [
       'Coursework includes Data Structures and Algorithms, Object-Oriented Programming, Database Design and Development, Computer Networks, and Systems Analysis and Design.',
       'Concentration: Systems Programming.',
-      'Capstone project: a management system for students in professional experience placements.',
+      'Capstone project: a platform that runs final-year computer science projects end to end, delivered to a sponsor by a team of four.',
     ],
   },
   {

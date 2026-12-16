@@ -41,7 +41,7 @@ Author: technical partner notes for Seedorf Obeng-Mireku
 | Project                              | Status          | Notes                                                                                                               |
 | ------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------- |
 | **S-OS**                             | In development  | The portfolio itself. Treated as a first-class installed program                                                    |
-| **Capstone Management System** (WSU) | Details pending | Manages students in professional experience placements and their projects. **IP/publishing permission unconfirmed** |
+| **Capstone Management System** (WSU) | Delivered       | Runs final-year computer science projects end to end. Source and screenshots belong to the sponsor, so neither is published |
 | **Date Generator**                   | ~75%            | AI-assisted date-idea generator for couples. Stack pending                                                          |
 | **Hotel Management System**          | Unfinished      | Admin daily operations + guest bookings. Stack pending                                                              |
 | **Farm Management System**           | Not started     | Poultry management                                                                                                  |
