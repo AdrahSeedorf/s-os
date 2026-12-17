@@ -18,7 +18,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.owner} — ${site.title} | ${site.name}`,
+    default: `${site.owner} | ${site.title} | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     locale: site.locale,
     url: site.url,
     siteName: site.name,
-    title: `${site.owner} — ${site.title}`,
+    title: `${site.owner} | ${site.title}`,
     description: site.description,
   },
   // Title, description and image are left out so each page's own openGraph

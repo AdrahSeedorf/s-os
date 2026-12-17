@@ -57,7 +57,7 @@ export function ResumeApp() {
         </div>
 
         <p className="text-disabled text-[11.5px]">
-          Recruiter Mode covers the same ground — skills, projects, education and contact
+          Recruiter Mode covers the same ground: skills, projects, education and contact
           details.
         </p>
       </AppScreen>

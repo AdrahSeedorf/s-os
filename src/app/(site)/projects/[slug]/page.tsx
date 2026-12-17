@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!project) return { title: 'Project not found' };
 
-  const title = `${project.displayName} — ${getProfile().name}`;
+  const title = `${project.displayName} | ${getProfile().name}`;
 
   return {
     title: project.displayName,
@@ -150,7 +150,7 @@ export default async function ProjectPage({ params }: PageProps) {
               Your browser cannot play this recording.
             </video>
             <figcaption className="text-muted text-[12px] leading-relaxed">
-              Screen recording —{' '}
+              Screen recording:{' '}
               {project.demo.caption ??
                 'the application running locally, not a live deployment.'}
             </figcaption>

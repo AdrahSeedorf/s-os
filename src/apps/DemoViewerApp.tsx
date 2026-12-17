@@ -61,7 +61,7 @@ export function DemoViewerApp({ params }: AppProps) {
         <iframe
           key={reloadKey}
           src={url}
-          title={`${title} — live demo`}
+          title={`${title}, live demo`}
           // Sandboxed. The demo is Seedorf's own work, but it is still a
           // third-party origin inside his portfolio, and there is no reason to
           // grant it more than it needs to render.
@@ -73,7 +73,7 @@ export function DemoViewerApp({ params }: AppProps) {
 
       <footer className="border-glass-border text-disabled flex shrink-0 items-center gap-2 border-t px-3 py-1.5 text-[11px]">
         <ShieldAlert size={12} aria-hidden="true" />
-        Running in a sandboxed frame. Some sites decline to be embedded — use “Open in browser”
+        Running in a sandboxed frame. Some sites decline to be embedded. Use “Open in browser”
         if this stays blank.
       </footer>
     </div>

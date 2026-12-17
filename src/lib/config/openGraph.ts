@@ -35,7 +35,7 @@ export function openGraphFor({
         url: `${site.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: `${site.owner} — ${site.title}`,
+        alt: `${site.owner} | ${site.title}`,
       },
     ],
   };

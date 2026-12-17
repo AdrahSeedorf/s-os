@@ -35,12 +35,12 @@ export const adrah: Project = {
     'Adrah started as the second half of Final Level, under the name Hidden Truths, and became its own product, live at adrah.app. A space is a couple or a group of friends, and one account can belong to several. Inside a space you plan dates and outings, generate ideas grounded in real places, vote on them, find a day that suits everyone, split the cost, capture photos and video while the date is running, and keep the result as a memory on a shared timeline. Around 37,000 lines of TypeScript across 273 files and 35 screens, 5,000 lines of SQL across 32 migrations, and 417 unit tests plus twelve SQL suites that run against the real access policies.',
 
   problem:
-    'Everything the app holds is private by nature: photographs of two people’s life, letters meant to be read years later, and where each of them lives. The realistic threat is not a determined attacker. It is a forwarded join link, a shared laptop, and an AI bill nobody was watching — and an interface that hides a button does nothing about any of them.',
+    'Everything the app holds is private by nature: photographs of two people’s life, letters meant to be read years later, and where each of them lives. The realistic threat is not a determined attacker. It is a forwarded join link, a shared laptop, and an AI bill nobody was watching. An interface that hides a button does nothing about any of them.',
 
   solution:
-    'Authorisation lives in Postgres. Every table carries row-level security that scopes to the reader’s current space and fails closed — an account with no membership sees nothing, not an error. Writes that cross a boundary, such as claiming a join link or removing a member, go through security-definer functions that are the only thing permitted to do them. Storage is a private bucket whose folder layout is the authorisation, served through signed URLs that expire in an hour. The AI route accepts only the app’s own choices with capped fields, behind a per-account daily limit claimed in the same statement that counts it. Sign-in is a magic link, with no passwords to reset, phish or leak.',
+    'Authorisation lives in Postgres. Every table carries row-level security that scopes to the reader’s current space and fails closed. An account with no membership sees nothing, not an error. Writes that cross a boundary, such as claiming a join link or removing a member, go through security-definer functions that are the only thing permitted to do them. Storage is a private bucket whose folder layout is the authorisation, served through signed URLs that expire in an hour. The AI route accepts only the app’s own choices with capped fields, behind a per-account daily limit claimed in the same statement that counts it. Sign-in is a magic link, with no passwords to reset, phish or leak.',
 
-  role: 'Sole designer and developer — product, data model, row-level security policies, the security review, AI prompt design, interface and tests.',
+  role: 'Sole designer and developer: product, data model, row-level security policies, the security review, AI prompt design, interface and tests.',
 
   technologies: [
     'typescript',
@@ -70,24 +70,24 @@ export const adrah: Project = {
     'Long-distance mode with a reunion countdown and each person’s own timezone',
     'Web push notifications, accepted only for the Apple, Google, Mozilla and Microsoft push services',
     'Profile photos with a drag-and-zoom crop, stored privately and shown only to people who share a space',
-    'Seventeen guard scripts in the check command — contrast, SQL safety, foreign-key cycles, route auth, privacy claims, test freshness and more — alongside type checking, lint and the test suites',
+    'Seventeen guard scripts in the check command, covering contrast, SQL safety, foreign-key cycles, route auth, privacy claims, test freshness and more, alongside type checking, lint and the test suites',
   ],
 
   architecture:
-    'The database is the security boundary and the application is a client of it. Policies scope every read to the current space; anything that changes who belongs to a space is a security-definer function with its own checks; and the service role is confined to the two files that cannot work without it, named in the security review. Pure logic — cost splitting, day polls, attendance, anniversaries, the avatar crop — lives in plain modules with unit tests, and the SQL suites run inside a transaction that rolls back. Each SQL suite is stamped with the migration it last passed against, and a check fails the build when that stamp falls behind.',
+    'The database is the security boundary and the application is a client of it. Policies scope every read to the current space; anything that changes who belongs to a space is a security-definer function with its own checks; and the service role is confined to the two files that cannot work without it, named in the security review. Pure logic (cost splitting, day polls, attendance, anniversaries, the avatar crop) lives in plain modules with unit tests, and the SQL suites run inside a transaction that rolls back. Each SQL suite is stamped with the migration it last passed against, and a check fails the build when that stamp falls behind.',
 
   challenges: [
     {
       challenge:
         'A space could not remove anybody. The only delete policy on memberships let a person leave; nothing let an owner eject someone. Once join links made a space forwardable, a leaked link meant permanent read access to every photograph in it.',
       solution:
-        'A security-definer `remove_member()`: an owner only, never yourself, never the last owner, and the removed person is moved off the space rather than left on an empty screen. The review that found it first suggested refusing removal in couples, and that was wrong — a stranger who claims a leaked couple link fills the second seat, so the real partner cannot join and the stranger keeps everything. Removal works in both kinds, and the confirmation says plainly what it does and does not do.',
+        'A security-definer `remove_member()`: an owner only, never yourself, never the last owner, and the removed person is moved off the space rather than left on an empty screen. The review that found it first suggested refusing removal in couples, and that was wrong. A stranger who claims a leaked couple link fills the second seat, so the real partner cannot join and the stranger keeps everything. Removal works in both kinds, and the confirmation says plainly what it does and does not do.',
     },
     {
       challenge:
-        'Public sign-up sat in front of a paid AI endpoint with no rate limit, and the sign-in form called the email provider straight from the browser — so nothing in the app could see, let alone limit, a loop sending real mail to one person’s inbox.',
+        'Public sign-up sat in front of a paid AI endpoint with no rate limit, and the sign-in form called the email provider straight from the browser, so nothing in the app could see, let alone limit, a loop sending real mail to one person’s inbox.',
       solution:
-        'Sign-up became invite-only. The AI route claims one of forty daily generations per account before anything is charged — per account rather than per IP, because the account is what is being spent and an IP limit punishes a shared house — and accepts only the app’s own option values. Sending a sign-in link moved to a server action with its own limiter, which deliberately never looks at whether the address has an account: a limiter that did would answer who is a member, and membership here is a fact about two people’s relationship.',
+        'Sign-up became invite-only. The AI route claims one of forty daily generations per account before anything is charged, and accepts only the app’s own option values. The limit is per account rather than per IP, because the account is what is being spent and an IP limit punishes a shared house. Sending a sign-in link moved to a server action with its own limiter, which deliberately never looks at whether the address has an account: a limiter that did would answer who is a member, and membership here is a fact about two people’s relationship.',
     },
     {
       challenge:
@@ -97,7 +97,7 @@ export const adrah: Project = {
     },
     {
       challenge:
-        'Development routes that sign in as any account were gated in seven places by "if production, return 404" — correct on Vercel, and a denylist. Any way of running the app nobody anticipated, such as a self-hosted build with the environment unset, would have opened sign-in-as-anyone with no error and no log line.',
+        'Development routes that sign in as any account were gated in seven places by "if production, return 404". That is correct on Vercel, and a denylist. Any way of running the app nobody anticipated, such as a self-hosted build with the environment unset, would have opened sign-in-as-anyone with no error and no log line.',
       solution:
         'One function, phrased the other way round: on only where something positively says this is a local development server, off for anything unrecognised, and no opt-in flag for someone to set while debugging and forget. A guard script fails the build if anything else reads the environment or a dev route skips the gate. Nothing was broken at the time, and it was still the fix that mattered most, because its failure would have been invisible and total.',
     },
@@ -121,7 +121,7 @@ export const adrah: Project = {
       'Launch at adrah.app under the new name, with sign-in email from its own domain, a launch film and a walkthrough',
     ],
     next: [
-      'Decide whether any member, or only an owner, may change a space’s settings — the one open item in the security review',
+      'Decide whether any member, or only an owner, may change a space’s settings, the one open item in the security review',
       'Move the remaining service-role usage behind database functions where it can be done without losing behaviour',
     ],
     updated: '2026-12-16',

@@ -54,7 +54,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <footer className="border-glass-border mt-10 border-t">
         <div className="text-muted mx-auto flex max-w-3xl flex-col gap-1 px-5 py-6 text-[12px]">
           <p>
-            {profile.name} — {profile.title}, {profile.location}
+            {profile.name}, {profile.title}, {profile.location}
           </p>
           <p className="text-disabled">
             {site.fullName} · a portfolio built as a desktop operating system.

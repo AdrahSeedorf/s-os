@@ -146,7 +146,7 @@ function MobileAppView({
 
         {openCount > 1 ? (
           <IconButton
-            label={`Switch app — ${openCount} open`}
+            label={`Switch app, ${openCount} open`}
             variant="chrome"
             onClick={onSwitcher}
           >
@@ -300,7 +300,7 @@ function Dock({
           type="button"
           onClick={onSwitcher}
           className="active:bg-glass flex flex-1 flex-col items-center gap-1 rounded-md py-1.5 transition-colors"
-          aria-label={`Open apps — ${openCount}`}
+          aria-label={`Open apps: ${openCount}`}
         >
           <span className="relative">
             <Layers size={26} aria-hidden="true" className="text-accent-300" />

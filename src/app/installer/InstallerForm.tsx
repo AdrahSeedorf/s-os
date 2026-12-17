@@ -265,7 +265,7 @@ export function InstallerForm({ existingIds, knownIcons, knownSkills }: Props) {
               value={draft.demoKind}
               onChange={(value) => set('demoKind', value as ProjectDraft['demoKind'])}
               options={[
-                ['none', 'Source only — nothing to run'],
+                ['none', 'Source only, nothing to run'],
                 ['live', DEMO_KIND_LABEL.live],
                 ['video', DEMO_KIND_LABEL.video],
               ]}
@@ -342,7 +342,7 @@ export function InstallerForm({ existingIds, knownIcons, knownSkills }: Props) {
 
             <div className="flex flex-col gap-2">
               <Checkbox
-                label="Featured — appears in Recruiter Mode"
+                label="Featured (appears in Recruiter Mode)"
                 checked={draft.featured}
                 onChange={(value) => set('featured', value)}
               />

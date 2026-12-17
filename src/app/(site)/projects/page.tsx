@@ -5,13 +5,13 @@ import { site } from '@/lib/config/site';
 import { getProfile, getProjectsGroupedByCategory, getSkillsForProject } from '@/lib/content';
 import { PROJECT_STATUS_LABEL } from '@/types/content';
 
-const description = `Software projects by ${getProfile().name} — ${getProfile().title} in ${getProfile().location}.`;
+const description = `Software projects by ${getProfile().name}, ${getProfile().title} in ${getProfile().location}.`;
 
 export const metadata: Metadata = {
   title: 'Projects',
   description,
   openGraph: openGraphFor({
-    title: `Projects — ${getProfile().name}`,
+    title: `Projects | ${getProfile().name}`,
     description,
     path: '/projects',
   }),
@@ -27,7 +27,7 @@ export default function ProjectsIndexPage() {
       <header className="flex flex-col gap-2">
         <h1 className="text-[24px] font-semibold">Projects</h1>
         <p className="text-secondary text-[13.5px] leading-relaxed">
-          Each of these is installed as a program inside S-OS. Status is stated honestly — some
+          Each of these is installed as a program inside S-OS. Status is stated honestly. Some
           are finished, some are still being built.
         </p>
       </header>

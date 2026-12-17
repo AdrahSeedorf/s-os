@@ -165,7 +165,7 @@ export const commands: readonly Command[] = [
       if (experience.length === 0) {
         return {
           lines: [
-            line('No industry experience yet — degree recently completed.'),
+            line('No industry experience yet. Degree recently completed.'),
             muted("The projects are the work to judge. Try 'projects'."),
           ],
         };
@@ -173,7 +173,7 @@ export const commands: readonly Command[] = [
 
       return {
         lines: experience.flatMap((entry) => [
-          accent(`${entry.role} — ${entry.organisation}`),
+          accent(`${entry.role}, ${entry.organisation}`),
           muted(
             `${formatMonth(entry.startDate)} – ${entry.endDate ? formatMonth(entry.endDate) : 'Present'}`,
           ),
@@ -204,7 +204,7 @@ export const commands: readonly Command[] = [
           ...(certifications.length > 0
             ? [
                 accent('Certifications'),
-                ...certifications.map((entry) => line(`  ${entry.name} — ${entry.issuer}`)),
+                ...certifications.map((entry) => line(`  ${entry.name}, ${entry.issuer}`)),
               ]
             : []),
         ],
@@ -222,7 +222,7 @@ export const commands: readonly Command[] = [
         return {
           lines: [
             line('The resume is being finalised.'),
-            muted("Try 'open recruiter' — it covers the same ground."),
+            muted("Try 'open recruiter'. It covers the same ground."),
           ],
         };
       }
@@ -417,7 +417,7 @@ export const commands: readonly Command[] = [
     summary: 'Show the S-OS version.',
     run: () => ({
       lines: [
-        accent(`${site.name} — ${site.fullName}`),
+        accent(`${site.name}, ${site.fullName}`),
         line(`Version ${site.version}`),
         muted(`Developed by ${getProfile().name}`),
       ],
@@ -458,7 +458,7 @@ export const commands: readonly Command[] = [
           lines: [
             accent('Permission granted.'),
             blank(),
-            line('Seedorf Obeng-Mireku — available for graduate software'),
+            line('Seedorf Obeng-Mireku, available for graduate software'),
             line('engineering roles and internships in Sydney.'),
             blank(),
             muted("Type 'contact' to make it official."),

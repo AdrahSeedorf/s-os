@@ -13,9 +13,9 @@ export const documents: readonly PortfolioDocument[] = [
     name: 'Resume',
     fileName: 'Resume.pdf',
     kind: 'resume',
-    description: 'Curriculum vitae — graduate software engineering roles and internships.',
+    description: 'Curriculum vitae for graduate software engineering roles and internships.',
     src: '/documents/seedorf-obeng-mireku-resume.pdf',
-    sizeBytes: 22_263,
+    sizeBytes: 22_229,
     updated: '2026-12',
   },
   {
@@ -32,7 +32,7 @@ export const documents: readonly PortfolioDocument[] = [
     description:
       'The same resume in a single-column layout, for application forms that parse the file automatically.',
     src: '/documents/seedorf-obeng-mireku-resume-ats.pdf',
-    sizeBytes: 10_699,
+    sizeBytes: 10_688,
     updated: '2026-12',
   },
   {

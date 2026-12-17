@@ -271,7 +271,7 @@ export function validateDraft(
   }
 
   if (!draft.role.trim()) {
-    problems.push({ field: 'role', message: 'Say what you personally built — reviewers ask.' });
+    problems.push({ field: 'role', message: 'Say what you personally built. Reviewers ask.' });
   }
 
   if (!draft.overview.trim()) {

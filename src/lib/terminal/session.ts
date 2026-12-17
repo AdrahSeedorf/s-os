@@ -28,7 +28,7 @@ import {
 export function banner(): CommandResult['lines'] {
   return [
     accent(`${site.name} Developer Console`),
-    muted(`${site.fullName} — version ${site.version}`),
+    muted(`${site.fullName}, version ${site.version}`),
     blank(),
     muted("Type 'help' for commands, or 'whoami' to start."),
     blank(),

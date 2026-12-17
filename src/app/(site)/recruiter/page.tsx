@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description: getProfile().summary,
   alternates: { canonical: `${site.url}/recruiter` },
   openGraph: openGraphFor({
-    title: `${getProfile().name} — ${getProfile().title}`,
+    title: `${getProfile().name} | ${getProfile().title}`,
     description: getProfile().summary,
     path: '/recruiter',
   }),
@@ -120,15 +120,15 @@ export default function RecruiterPage() {
         <Section title="Experience">
           {experience.length === 0 ? (
             <p className="text-secondary text-[13px] leading-relaxed">
-              No industry experience yet — I recently completed my degree. The projects above
-              are the work to judge.
+              No industry experience yet. I recently completed my degree. The projects above are
+              the work to judge.
             </p>
           ) : (
             <ul className="flex flex-col gap-4">
               {experience.map((entry) => (
                 <li key={entry.id} className="flex flex-col gap-1">
                   <h3 className="text-[14px] font-medium">
-                    {entry.role} — {entry.organisation}
+                    {entry.role}, {entry.organisation}
                   </h3>
                   <p className="text-muted text-[11.5px]">
                     {formatMonth(entry.startDate)} –{' '}

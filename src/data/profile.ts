@@ -21,8 +21,8 @@ export const profile: Profile = {
 
   bio: [
     'I am a Ghanaian software developer based in Sydney, with a Bachelor of Computer Science from Western Sydney University.',
-    'What I enjoy most is interactive software — interfaces with real state, real behaviour and real edge cases, rather than pages that only display information. S-OS, the operating system you are currently using, is the clearest example: a window manager, a virtual filesystem and a command interpreter, built to hold the rest of my work.',
-    'Alongside building software I am drawn to securing it, and to the legal and compliance questions that sit around it — privacy, licensing and the rules that decide what a system is allowed to do with data.',
+    'What I enjoy most is interactive software: interfaces with real state, real behaviour and real edge cases, rather than pages that only display information. S-OS, the operating system you are currently using, is the clearest example: a window manager, a virtual filesystem and a command interpreter, built to hold the rest of my work.',
+    'Alongside building software I am drawn to securing it, and to the legal and compliance questions that sit around it: privacy, licensing and the rules that decide what a system is allowed to do with data.',
   ],
 
   focus: [
@@ -68,12 +68,12 @@ export const profile: Profile = {
       date: '2024-06',
       title: 'A first-year Java assignment, submitted and forgotten',
       detail:
-        'A console library system. It was marked, and that was meant to be the end of it — two years later it became the project that taught me the most.',
+        'A console library system. It was marked, and that was meant to be the end of it. Two years later it became the project that taught me the most.',
     },
     {
       id: 'hotel-734',
       date: '2026-01',
-      title: '734 — designing before building',
+      title: '734, designing before building',
       detail:
         'A hotel platform for a Ghanaian client, started as a clickable prototype on sample data so the flows could be approved before a line of database code existed.',
     },
@@ -89,7 +89,7 @@ export const profile: Profile = {
       date: '2026-08',
       title: 'Four projects at once',
       detail:
-        'ADRAH Farms, the EV Network Toolkit, Adrah and S-OS all began within weeks of each other — a production system for a working farm, a research engine, a private app secured in the database, and the portfolio you are reading this in.',
+        'ADRAH Farms, the EV Network Toolkit, Adrah and S-OS all began within weeks of each other: a production system for a working farm, a research engine, a private app secured in the database, and the portfolio you are reading this in.',
     },
     {
       id: 'adrah-launch',

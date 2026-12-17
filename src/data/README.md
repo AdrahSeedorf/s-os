@@ -2,7 +2,7 @@
 
 Everything S-OS knows about Seedorf lives in this folder. Nothing outside it should contain a fact about him.
 
-Applications never import these files. They read through `@/lib/content`, and an ESLint rule enforces it — that boundary is what will let a database replace these files later without touching a single application.
+Applications never import these files. They read through `@/lib/content`, and an ESLint rule enforces it. That boundary is what will let a database replace these files later without touching a single application.
 
 ---
 
@@ -46,7 +46,7 @@ export const myProject: Project = {
 
 **3. Register it** in `projects/index.ts`.
 
-Push. Vercel redeploys in under a minute, and the project now appears on the desktop, in All Programs, in File Explorer, in search results and as a terminal command — because all of those read the registry rather than keeping their own list.
+Push. Vercel redeploys in under a minute, and the project now appears on the desktop, in All Programs, in File Explorer, in search results and as a terminal command, because all of those read the registry rather than keeping their own list.
 
 ---
 
@@ -62,7 +62,7 @@ Run `npm run verify` before pushing. It will fail if you:
 - leave an unfinished project without a build log
 - put a GitHub or demo link on a project marked as publication-restricted
 
-That last group are content rules, not type rules — they live in `lib/content/content.test.ts`. Add to them whenever you find a mistake worth never making twice.
+That last group are content rules, not type rules. They live in `lib/content/content.test.ts`. Add to them whenever you find a mistake worth never making twice.
 
 ---
 
@@ -71,7 +71,7 @@ That last group are content rules, not type rules — they live in `lib/content/
 | File           | Contains                                                                          |
 | -------------- | --------------------------------------------------------------------------------- |
 | `profile.ts`   | Identity, bio, availability, contact links, education, experience, certifications |
-| `skills.ts`    | The skills registry — also the controlled vocabulary for project technologies     |
+| `skills.ts`    | The skills registry, also the controlled vocabulary for project technologies      |
 | `projects/`    | One file per project, plus the registry index                                     |
 | `documents.ts` | Resume, certificates and written documentation                                    |
 | `index.ts`     | Assembles the `ContentSnapshot`                                                   |

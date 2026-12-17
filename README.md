@@ -1,8 +1,8 @@
-# S-OS — Seedorf Operating System
+# S-OS: Seedorf Operating System
 
 A browser-based desktop operating system that doubles as the software engineering portfolio of **Seedorf Obeng-Mireku**.
 
-Projects appear as installed programs. Skills appear as system capabilities. The resume is a document on disk. Underneath the metaphor sits a real window manager, a virtual filesystem, a command interpreter and a search index — the portfolio is itself the flagship project.
+Projects appear as installed programs. Skills appear as system capabilities. The resume is a document on disk. Underneath the metaphor sits a real window manager, a virtual filesystem, a command interpreter and a search index. The portfolio is itself the flagship project.
 
 > Full product specification and roadmap: [`docs/S-OS-SPEC.md`](./docs/S-OS-SPEC.md)
 
@@ -11,7 +11,7 @@ Projects appear as installed programs. Skills appear as system capabilities. The
 ## Status
 
 **Version 1.0.** The desktop, window manager, filesystem, terminal, search, Recruiter Mode and
-mobile shell are built, with nine projects installed and 444 tests.
+mobile shell are built, with nine projects installed and 445 tests.
 
 `/` boots the operating system. `/recruiter` and `/projects` are plain, server-rendered pages
 with the same content, for anyone who would rather just read.
@@ -23,7 +23,7 @@ with the same content, for anyone who would rather just read.
 | Framework | Next.js 16 (App Router, Turbopack)                 |
 | Language  | TypeScript, `strict` + `noUncheckedIndexedAccess`  |
 | Styling   | Tailwind CSS 4 over CSS custom-property tokens     |
-| State     | Zustand (selector subscriptions — see below)       |
+| State     | Zustand (selector subscriptions, see below)       |
 | Motion    | Motion (`motion/react`)                            |
 | Icons     | Lucide for UI chrome, custom SVG for program icons |
 | Testing   | Vitest + Testing Library                           |
@@ -44,7 +44,7 @@ npm run format     # Prettier write
 
 **Applications never import data files directly.** Everything resolves through `src/lib/content`, enforced by an ESLint `no-restricted-imports` rule. That single seam is what lets V2 swap flat files for a database without touching a single application.
 
-**Applications are chrome-agnostic.** An app component knows nothing about being inside a window — which is exactly why the same components render full-screen in the mobile shell.
+**Applications are chrome-agnostic.** An app component knows nothing about being inside a window, which is exactly why the same components render full-screen in the mobile shell.
 
 **Zustand, not Context, for window state.** Dragging updates position up to 60 times a second. Context re-renders every consumer on every change, so one drag would re-render every window, the taskbar and the desktop. Zustand's selector subscriptions confine the re-render to the window being dragged.
 
@@ -56,7 +56,7 @@ npm run format     # Prettier write
 
 ```
 src/
-├── app/          Next.js routes — desktop shell + server-rendered SEO routes
+├── app/          Next.js routes: desktop shell + server-rendered SEO routes
 ├── os/           The operating system: boot, shell, window manager, mobile
 ├── apps/         One folder per application
 ├── data/         Content. The only place facts live
@@ -70,7 +70,7 @@ tools/            Resume builder, contrast audit
 
 ## Assets & licensing
 
-S-OS takes design inspiration from the Windows 7 era but contains **no Microsoft assets** — no sounds, icons, wallpapers or logos. Every visual and audio asset is original or carries a documented licence.
+S-OS takes design inspiration from the Windows 7 era but contains **no Microsoft assets**: no sounds, icons, wallpapers or logos. Every visual and audio asset is original or carries a documented licence.
 
 ## Environment
 

@@ -1,10 +1,10 @@
-S-OS — Seedorf Operating System
+S-OS: Seedorf Operating System
 ================================
 
 This repository contains two different things under two different terms.
 
 
-THE CODE — MIT
+THE CODE: MIT
 --------------
 
 MIT License
@@ -30,7 +30,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-THE CONTENT — ALL RIGHTS RESERVED
+THE CONTENT: ALL RIGHTS RESERVED
 ---------------------------------
 
 The MIT grant above covers the source code only. It does not cover the
@@ -46,7 +46,7 @@ personal content this repository happens to carry, which remains
 
 The split is deliberate. Somebody should be able to read how the window
 manager, the virtual filesystem or the terminal interpreter work, and build
-their own — that is what the code is for. Nobody should be able to republish
+their own. That is what the code is for. Nobody should be able to republish
 somebody else's resume because it was committed alongside it.
 
 If you want to use the shell for your own portfolio, take the code and write

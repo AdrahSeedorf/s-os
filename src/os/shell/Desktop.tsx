@@ -42,7 +42,7 @@ export function Desktop() {
           heading outline starts at the window titles and a screen-reader user
           navigating by heading has no idea what they are inside. Visually
           hidden because the wallpaper already says it to everyone else. */}
-      <h1 className="sr-only">S-OS — Seedorf Obeng-Mireku</h1>
+      <h1 className="sr-only">S-OS, Seedorf Obeng-Mireku</h1>
 
       {/* A skip link, because the desktop is a large interactive region and a
           keyboard visitor should be able to get past it. */}

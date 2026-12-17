@@ -53,7 +53,7 @@ export const nineBoardTicTacToe: Project = {
       challenge:
         'The transposition table removed only about one percent of nodes at a fixed depth, which looked like the effort had been wasted.',
       solution:
-        'Measuring it separately from iterative deepening showed where the value actually is: as a move-ordering source across deepening passes it buys a full extra ply for the same time budget. The right conclusion was that the table was being measured against the wrong baseline, not that it was useless. The gain is stated as a ply rather than as a depth, because the depth any budget reaches depends on the machine and the build — the harness prints depth 8 in one place in this repository and depth 10 on the laptop it was last run on.',
+        'Measuring it separately from iterative deepening showed where the value actually is: as a move-ordering source across deepening passes it buys a full extra ply for the same time budget. The right conclusion was that the table was being measured against the wrong baseline, not that it was useless. The gain is stated as a ply rather than as a depth, because the depth any budget reaches depends on the machine and the build. The harness prints depth 8 in one place in this repository and depth 10 on the laptop it was last run on.',
     },
     {
       challenge:
@@ -64,7 +64,7 @@ export const nineBoardTicTacToe: Project = {
   ],
 
   lessons: [
-    'Keeping the rules free of input and output was not a style preference — it is the reason the position can be searched at all, and the reason a browser build is a realistic next step.',
+    'Keeping the rules free of input and output was not a style preference. It is the reason the position can be searched at all, and the reason a browser build is a realistic next step.',
     'An optimisation that appears to do nothing is often being measured against the wrong baseline.',
   ],
 
@@ -78,7 +78,7 @@ export const nineBoardTicTacToe: Project = {
   screenshots: [
     {
       src: '/projects/nine-board-tictactoe/tournament.png',
-      alt: 'Tournament output over 12 games per pairing at 30ms per move: minimax beats random 12-0, MCTS beats random 12-0, and minimax beats MCTS 7 to 5 for a 58.3% score. Below it, search throughput from the opening position at a 150ms budget — minimax reaching depth 10 at 3.8 million nodes per second, MCTS running 72,064 playouts.',
+      alt: 'Tournament output over 12 games per pairing at 30ms per move: minimax beats random 12-0, MCTS beats random 12-0, and minimax beats MCTS 7 to 5 for a 58.3% score. Below it, search throughput from the opening position at a 150ms budget, with minimax reaching depth 10 at 3.8 million nodes per second, MCTS running 72,064 playouts.',
       caption:
         'Both searches beat random without dropping a game; against each other it is close, and 12 games is a small enough sample that the margin moves between runs. The throughput figures are build- and machine-specific, which is why the harness prints the budget and the conditions alongside them.',
       width: 1452,
@@ -88,7 +88,7 @@ export const nineBoardTicTacToe: Project = {
       src: '/projects/nine-board-tictactoe/agents.png',
       alt: 'The opening screen explaining the redirect rule, followed by a prompt to choose the X and O players from human, random, minimax with alpha-beta and iterative deepening, or Monte Carlo tree search.',
       caption:
-        'Four agents behind one interface, chosen independently for each side — so human against the search, or either search against the other, is a menu choice rather than a code change.',
+        'Four agents behind one interface, chosen independently for each side, so human against the search, or either search against the other, is a menu choice rather than a code change.',
       width: 1246,
       height: 752,
     },

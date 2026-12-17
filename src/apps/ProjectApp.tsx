@@ -260,7 +260,7 @@ function DemoDetail({ project, demo }: { project: Project; demo: ProjectDemo }) 
           </video>
           <figcaption className="text-muted text-[11.5px] leading-relaxed">
             {demo.caption ??
-              'A recording of the application running locally — not a live deployment.'}
+              'A recording of the application running locally, not a live deployment.'}
           </figcaption>
         </figure>
       )}
@@ -311,7 +311,7 @@ function OverviewTab({ project }: { project: Project }) {
                 ? [
                     {
                       label: 'Team',
-                      value: `${project.team.size} people — ${project.team.contribution}`,
+                      value: `${project.team.size} people. ${project.team.contribution}`,
                     },
                   ]
                 : []),
@@ -327,7 +327,7 @@ function OverviewTab({ project }: { project: Project }) {
                 label: 'Demo',
                 value: project.demo
                   ? DEMO_KIND_LABEL[project.demo.kind]
-                  : 'Source only — nothing deployed to run',
+                  : 'Source only, nothing deployed to run',
               },
             ]}
           />

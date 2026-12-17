@@ -172,7 +172,7 @@ export function LoginScreen() {
                 </Button>
 
                 <p className="text-disabled text-center text-[11px]">
-                  Demo credentials are filled in for you —{' '}
+                  Demo credentials are filled in for you:{' '}
                   <span className="font-mono">{DEMO_CREDENTIALS.username}</span> /{' '}
                   <span className="font-mono">{DEMO_CREDENTIALS.password}</span>
                 </p>

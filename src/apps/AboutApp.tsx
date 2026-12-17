@@ -142,7 +142,7 @@ function JourneyRow({ entry, last }: { entry: JourneyEntry; last: boolean }) {
           className="text-muted font-mono text-[11px] tracking-[0.06em]"
         >
           {formatMonth(entry.date)}
-          {entry.endDate ? ` — ${formatMonth(entry.endDate)}` : ''}
+          {entry.endDate ? ` – ${formatMonth(entry.endDate)}` : ''}
         </time>
 
         <h4 className="text-[13px] font-medium">{entry.title}</h4>

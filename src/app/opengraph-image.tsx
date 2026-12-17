@@ -11,7 +11,7 @@ import { getProfile } from '@/lib/content';
  * a job application — for a portfolio, it is the first impression before the
  * first impression.
  */
-export const alt = `${getProfile().name} — ${getProfile().title}`;
+export const alt = `${getProfile().name} | ${getProfile().title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
           explicit display on any element with more than one child, and
           `{a} — {b}` is three text nodes. */}
       <div style={{ fontSize: 20, color: 'rgba(198,218,235,0.56)' }}>
-        {`${site.name} — ${site.fullName}`}
+        {`${site.name} | ${site.fullName}`}
       </div>
     </div>,
     size,

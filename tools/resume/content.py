@@ -32,7 +32,7 @@ CONTACT = [
 
 SUMMARY = (
     "Computer Science graduate of Western Sydney University who builds interactive software with "
-    "real state and real edge cases — a launched private app, a "
+    "real state and real edge cases: a launched private app, a "
     "browser-based desktop environment, an event-sourced farm platform, and a C++ routing engine. "
     "Comfortable designing a "
     "data model first, enforcing architectural rules with tests, and working in code I did not "
@@ -67,7 +67,7 @@ EDUCATION = [
 # Adrah leads because it is a launched product on its own domain.
 PROJECTS = [
     {
-        "name": "Adrah — Private App for Couples and Friends",
+        "name": "Adrah: Private App for Couples and Friends",
         "stack": "TypeScript · Next.js · React · Supabase · PostgreSQL · Tailwind · Claude API",
         "link": "adrah.app",
         "url": "https://adrah.app",
@@ -82,7 +82,7 @@ PROJECTS = [
         ],
     },
     {
-        "name": "S-OS — Portfolio as an Operating System",
+        "name": "S-OS: Portfolio as an Operating System",
         "stack": "TypeScript · Next.js · React · Zustand · Tailwind · Vitest",
         "link": "seedorf.dev",
         "url": "https://seedorf.dev",
@@ -92,9 +92,9 @@ PROJECTS = [
             "and full keyboard operation including moving and resizing without a mouse.",
             "Wrote the window geometry, stack ordering, command interpreter and content "
             "validation as pure logic with no React or DOM dependency, making each unit-testable "
-            "in isolation. 444 tests across the system.",
+            "in isolation. 445 tests across the system.",
             "Held window state in a selector-subscribed store and applied drag as a transform, "
-            "committing to state only on release — a drag re-renders one window rather than every "
+            "committing to state only on release, so a drag re-renders one window rather than every "
             "consumer at 60fps.",
             "Derived a virtual filesystem, a search index, the Start menu and terminal navigation "
             "from one typed content registry, so adding a project surfaces it everywhere without "
@@ -106,9 +106,9 @@ PROJECTS = [
         ],
     },
     {
-        "name": "Capstone Management System — Team Lead, Sponsored Client Project",
+        "name": "Capstone Management System: Team Lead, Sponsored Client Project",
         "stack": "TypeScript · Next.js · Prisma · PostgreSQL · Auth.js · Jest · Playwright",
-        "link": "Delivered to sponsor — not published",
+        "link": "Delivered to sponsor, not published",
         "url": "",
         "points": [
             "Led a team of four delivering a role-based platform to an external sponsor, replacing a "
@@ -116,8 +116,8 @@ PROJECTS = [
             "gathering, client review meetings and final handover under an agile process.",
             "One of three principal contributors, with 124 commits across all branches of a "
             "~25,000-line TypeScript codebase and a 39-model schema.",
-            "Owned the supervisor module end to end — evaluation, peer-review matrix, presentation "
-            "marking and team management — deriving each student's contribution share from live "
+            "Owned the supervisor module end to end (evaluation, peer-review matrix, presentation "
+            "marking and team management), deriving each student's contribution share from live "
             "matrix scores and guarding the supervisor override against totals exceeding 100%.",
             "Partitioned the codebase by role rather than by layer so four developers owned modules "
             "with real boundaries, and covered the marking workflow with Playwright end-to-end tests "
@@ -125,7 +125,7 @@ PROJECTS = [
         ],
     },
     {
-        "name": "ADRAH Farms — Poultry Production Platform",
+        "name": "ADRAH Farms: Poultry Production Platform",
         "stack": "TypeScript · Next.js · Prisma · PostgreSQL · Auth.js · Zod",
         "link": "github.com/AdrahSeedorf/farm",
         "url": "https://github.com/AdrahSeedorf/farm",
@@ -143,13 +143,13 @@ PROJECTS = [
             "Represented money as integer minor units with apportioning that guarantees split "
             "amounts sum exactly to the original, and units of measure that throw on a "
             "cross-dimension conversion.",
-            "Kept the domain core free of species nouns — organisation, site, production unit, "
-            "animal group — so supporting a second species is configuration rather than a "
+            "Kept the domain core free of species nouns (organisation, site, production unit, "
+            "animal group), so supporting a second species is configuration rather than a "
             "migration. About 1,580 tests cover the domain core.",
         ],
     },
     {
-        "name": "EV Network Toolkit — Routing and Siting Engine",
+        "name": "EV Network Toolkit: Routing and Siting Engine",
         "stack": "C++17 · CMake · Catch2 · Python · GitHub Actions",
         "link": "github.com/AdrahSeedorf/ev-charging",
         "url": "https://github.com/AdrahSeedorf/ev-charging",
@@ -165,14 +165,14 @@ PROJECTS = [
             "correction is reproducible.",
             "Built an ingestion pipeline producing networks from OpenStreetMap and OSRM, with a "
             "geometric validator that rejects edges shorter than the great-circle distance "
-            "between their own endpoints — which caught two impossible inherited distances and a "
+            "between their own endpoints, which caught two impossible inherited distances and a "
             "charger power rating being read as a capacity count.",
             "74 tests running in CI on GCC and Clang across Linux and macOS, Debug and Release, "
             "with warnings treated as errors.",
         ],
     },
     {
-        "name": "Library Management System — Legacy Code Repair",
+        "name": "Library Management System: Legacy Code Repair",
         "stack": "Java 17 · Maven · JUnit 5 · GitHub Actions",
         "link": "github.com/AdrahSeedorf/library-management",
         "url": "https://github.com/AdrahSeedorf/library-management",
@@ -183,15 +183,15 @@ PROJECTS = [
             "Fixed silent data loss that destroyed records on every run, a filename case mismatch "
             "that worked only on macOS, a list mutated while being indexed, and a return path "
             "that never checked who held the book and could drive a borrow count negative.",
-            "Pinned every defect with a regression test — 8 of 36 cases passed against the "
-            "original commit, 41 of 41 pass now — and wrote one commit per fix named for the "
+            "Pinned every defect with a regression test (8 of 36 cases passed against the "
+            "original commit, 41 of 41 pass now) and wrote one commit per fix named for the "
             "failure it caused rather than the line it changed.",
             "Consolidated loan rules that had been implemented twice and drifted apart, which was "
             "the direct cause of one defect, and added CI running the suite on JDK 17 and 21.",
         ],
     },
     {
-        "name": "Nine-Board Tic-Tac-Toe — Game Search Agents",
+        "name": "Nine-Board Tic-Tac-Toe: Game Search Agents",
         "stack": "C++17 · CMake",
         "link": "github.com/AdrahSeedorf/NBTicTacToe",
         "url": "https://github.com/AdrahSeedorf/NBTicTacToe",

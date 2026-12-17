@@ -89,7 +89,7 @@ class Sheet:
         self.width = self.right - self.margin
         self.y = PAGE_H - self.margin
 
-        self.c.setTitle(f"{C.NAME} — Resume")
+        self.c.setTitle(f"{C.NAME} | Resume")
         self.c.setAuthor(C.NAME)
         self.c.setSubject(C.TITLE)
         self.c.setKeywords(

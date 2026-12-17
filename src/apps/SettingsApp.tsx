@@ -72,12 +72,12 @@ export function SettingsApp() {
         <GlassPanel className="flex flex-col gap-3 p-4">
           <p className="text-muted text-[11.5px] leading-relaxed">
             This changes which icons start on the desktop and which tab a project opens on.
-            Nothing is hidden either way — every program stays in All Programs, File Explorer,
+            Nothing is hidden either way. Every program stays in All Programs, File Explorer,
             search and the terminal, whichever you pick.
           </p>
           <Choice
             label="I'm here to hire"
-            description="The desktop holds the featured shortlist, and a project opens on Overview — what it is, and whether it worked."
+            description="The desktop holds the featured shortlist, and a project opens on Overview: what it is, and whether it worked."
             selected={session === 'recruiter'}
             onSelect={() => {
               setSession('recruiter');
@@ -86,7 +86,7 @@ export function SettingsApp() {
           />
           <Choice
             label="I'm here to look around"
-            description="The desktop holds everything worth opening, and a project opens on Engineering — the architecture and what went wrong."
+            description="The desktop holds everything worth opening, and a project opens on Engineering: the architecture and what went wrong."
             selected={session !== 'recruiter'}
             onSelect={() => {
               setSession('guest');
@@ -107,7 +107,7 @@ export function SettingsApp() {
               <p className="text-[13px] font-medium">System sounds</p>
               <p className="text-muted text-[11.5px]">
                 {soundEnabled
-                  ? 'On — windows, buttons and the sign-in chime.'
+                  ? 'On for windows, buttons and the sign-in chime.'
                   : 'Off. Sound is off by default, and stays off until you ask for it.'}
               </p>
             </div>
@@ -165,8 +165,8 @@ export function SettingsApp() {
                 ))}
               </div>
               <p className="text-muted text-[11.5px] leading-relaxed">
-                Every sound is generated in the browser from an oscillator and an envelope —
-                there are no audio files to download.
+                Every sound is generated in the browser from an oscillator and an envelope.
+                There are no audio files to download.
               </p>
             </div>
           ) : null}

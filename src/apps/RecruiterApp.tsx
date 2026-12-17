@@ -109,7 +109,7 @@ export function RecruiterApp() {
             coming knows to ask. */}
         {!profile.github && !profile.linkedin ? (
           <p className="text-muted text-[11.5px]">
-            Profile links are being added — use Contact in the meantime.
+            Profile links are being added. Use Contact in the meantime.
           </p>
         ) : null}
       </header>
@@ -207,7 +207,7 @@ export function RecruiterApp() {
             {experience.map((entry) => (
               <li key={entry.id} className="flex flex-col gap-1">
                 <p className="text-[13px] font-medium">
-                  {entry.role} — {entry.organisation}
+                  {entry.role}, {entry.organisation}
                 </p>
                 <p className="text-muted text-[11.5px]">
                   {formatMonth(entry.startDate)} –{' '}

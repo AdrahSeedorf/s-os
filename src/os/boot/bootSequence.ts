@@ -24,7 +24,7 @@ export const BOOT_BUDGET_MS = 2500;
 export const QUICK_BOOT_BUDGET_MS = 700;
 
 export const bootLines: readonly BootLine[] = [
-  { at: 260, text: `${site.name} — ${site.fullName}`, emphasis: true },
+  { at: 260, text: `${site.name} | ${site.fullName}`, emphasis: true },
   { at: 620, text: 'Initialising developer environment…' },
   { at: 1020, text: 'Mounting portfolio volumes… C: D: E: F: G:' },
   { at: 1420, text: 'Loading installed programs…' },

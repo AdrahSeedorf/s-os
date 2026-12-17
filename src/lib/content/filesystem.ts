@@ -151,7 +151,7 @@ function buildProjectsDrive(snapshot: ContentSnapshot): FsDrive {
     path,
     icon: 'drive-projects',
     kind: 'drive',
-    description: 'Installed programs — software projects.',
+    description: 'Installed programs and software projects.',
     children: categories.map((category) =>
       folder(
         path,
@@ -194,7 +194,7 @@ function buildExperienceDrive(snapshot: ContentSnapshot): FsDrive {
     children.push(
       folder(path, 'e-work', 'Work History', 'folder-work', (p) =>
         snapshot.experience.map((entry) =>
-          file(p, `experience-${entry.id}`, `${entry.role} — ${entry.organisation}`, 'work', {
+          file(p, `experience-${entry.id}`, `${entry.role}, ${entry.organisation}`, 'work', {
             type: 'app',
             appId: 'about',
           }),

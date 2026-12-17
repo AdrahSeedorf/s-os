@@ -71,7 +71,7 @@ export const skills: readonly Skill[] = [
     name: 'C++',
     category: 'languages',
     level: 'working-knowledge',
-    note: 'Modern C++17 across two projects — a routing engine and a game-search engine.',
+    note: 'Modern C++17 across two projects: a routing engine and a game-search engine.',
   },
 
   // --- Frontend ----------------------------------------------------------

@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           <Outbound href="https://resend.com/legal/privacy-policy">Resend</Outbound>, an
           email service, and arrives in a personal inbox. Resend processes the
           message in order to deliver it and is subject to its own privacy
-          policy. The message is not stored in any database — {site.name} has no
+          policy. The message is not stored in any database. {site.name} has no
           database.
         </p>
       </Section>
@@ -67,8 +67,7 @@ export default function PrivacyPage() {
 
       <Section title="What stays in your browser">
         <p>
-          {site.name} remembers four preferences — whether sound is on, the
-          volume, your motion preference and your contrast preference — using
+          {site.name} remembers four preferences (whether sound is on, the volume, your motion preference and your contrast preference) using
           your browser&rsquo;s local storage. These never leave your device and
           are not readable by anyone else. Clearing site data removes them, and{' '}
           <strong className="text-primary font-medium">Settings → Restore defaults</strong>{' '}
@@ -112,7 +111,7 @@ export default function PrivacyPage() {
       <footer className="border-glass-border border-t pt-6">
         <p className="text-muted text-[12.5px] leading-relaxed">
           This page describes how this site behaves, as built. If any of it
-          changes — an analytics tool, a form that stores submissions — this
+          changes, such as an analytics tool or a form that stores submissions, this
           page changes first.
         </p>
       </footer>

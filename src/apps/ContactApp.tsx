@@ -63,7 +63,7 @@ export function ContactApp() {
         setValues(EMPTY);
         notify({
           title: 'Message sent',
-          description: 'Thanks — I will get back to you.',
+          description: 'Thanks. I will get back to you.',
           tone: 'success',
         });
         return;
@@ -123,7 +123,7 @@ export function ContactApp() {
           <div>
             <p className="text-[13px] font-medium">Message sent.</p>
             <p className="text-muted mt-0.5 text-[12px]">
-              Thanks for getting in touch — I will reply as soon as I can.
+              Thanks for getting in touch. I will reply as soon as I can.
             </p>
           </div>
         </GlassPanel>
@@ -226,7 +226,7 @@ export function ContactApp() {
           </div>
         ) : (
           <p className="text-muted text-[12px]">
-            Profile links are being added — the form above is the way to reach me for now.
+            Profile links are being added. The form above is the way to reach me for now.
           </p>
         )}
       </AppSection>
