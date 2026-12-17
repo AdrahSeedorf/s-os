@@ -44,7 +44,7 @@ EDUCATION = [
         "institution": "Western Sydney University",
         "qualification": "Bachelor of Computer Science",
         "location": "Parramatta, NSW",
-        "dates": "2024 – 2026",
+        "dates": "July 2024 – November 2026",
         "points": [
             "Coursework: Data Structures and Algorithms, Object-Oriented Programming, "
             "Database Design and Development, Computer Networks, Systems Analysis and Design, "
@@ -56,7 +56,7 @@ EDUCATION = [
         "institution": "Western Sydney University International College",
         "qualification": "Diploma in Information and Communications Technology",
         "location": "Sydney, NSW",
-        "dates": "2023 – 2024",
+        "dates": "July 2023 – June 2024",
         "points": [],
     },
 ]

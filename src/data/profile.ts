@@ -48,20 +48,11 @@ export const profile: Profile = {
   journey: [
     {
       id: 'diploma-start',
-      date: '2023-02',
-      endDate: '2024-09',
+      date: '2023-07',
+      endDate: '2024-06',
       title: 'Diploma in ICT, Western Sydney University International College',
       detail:
-        'The route into the degree. Eighteen months of fundamentals, ending with the award in September 2024.',
-    },
-    {
-      id: 'degree-start',
-      date: '2024-02',
-      // The year only: the completion month is not recorded here yet.
-      endDate: '2026',
-      title: 'Bachelor of Computer Science, completed',
-      detail:
-        'Started while the diploma was still running, concentrated in systems programming, and finished at Western Sydney University in 2026.',
+        'The route into the degree. A year of fundamentals, finished in June 2024 and awarded that September.',
     },
     {
       id: 'first-java',
@@ -69,6 +60,14 @@ export const profile: Profile = {
       title: 'A first-year Java assignment, submitted and forgotten',
       detail:
         'A console library system. It was marked, and that was meant to be the end of it. Two years later it became the project that taught me the most.',
+    },
+    {
+      id: 'degree-start',
+      date: '2024-07',
+      endDate: '2026-11',
+      title: 'Bachelor of Computer Science, completed',
+      detail:
+        'Started the month after the diploma finished, concentrated in systems programming, and completed at Western Sydney University in November 2026.',
     },
     {
       id: 'hotel-734',
@@ -133,8 +132,8 @@ export const education: readonly Education[] = [
     institution: 'Western Sydney University',
     qualification: 'Bachelor of Computer Science',
     location: 'Sydney, NSW',
-    startDate: '2024-02',
-    endDate: '2026',
+    startDate: '2024-07',
+    endDate: '2026-11',
     expected: false,
     highlights: [
       'Coursework includes Data Structures and Algorithms, Object-Oriented Programming, Database Design and Development, Computer Networks, and Systems Analysis and Design.',
@@ -147,10 +146,9 @@ export const education: readonly Education[] = [
     institution: 'Western Sydney University International College',
     qualification: 'Diploma in Information and Communications Technology',
     location: 'Sydney, NSW',
-    startDate: '2023-02',
-    // The date on the certificate, not an estimate. The entry previously said
-    // January, which predated the award by eight months.
-    endDate: '2024-09',
+    startDate: '2023-07',
+    // When study finished. The certificate itself is dated 6 September 2024.
+    endDate: '2024-06',
     expected: false,
     // No highlights recorded. An empty list renders nothing; inventing a
     // bullet to fill the space would be worse than the space.
