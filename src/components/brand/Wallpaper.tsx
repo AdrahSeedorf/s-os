@@ -15,7 +15,7 @@ import { S_CURVE_PATH } from './SosMark';
  */
 
 export interface WallpaperProps {
-  /** Dims and blurs the field. Used behind the login screen so the form on
+  /** Dims and blurs the field. Used behind the welcome screen so the text on
    *  top keeps its contrast. */
   dimmed?: boolean;
   className?: string;

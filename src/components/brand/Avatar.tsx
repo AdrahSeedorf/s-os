@@ -6,7 +6,7 @@ export interface AvatarProps {
   size?: number;
   className?: string;
   /** Set when the surrounding text already names the person, which is the
-   *  usual case — the login screen shows the name directly beneath. */
+   *  usual case — the welcome screen shows the name directly beneath. */
   decorative?: boolean;
 }
 

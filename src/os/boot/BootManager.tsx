@@ -5,7 +5,7 @@ import { useHydrated } from '@/lib/hooks/useHydrated';
 import { usePreferencesStore } from '@/stores/preferencesStore';
 import { useSystemStore } from '@/stores/systemStore';
 import { BootScreen } from './BootScreen';
-import { LoginScreen } from './LoginScreen';
+import { WelcomeScreen } from './WelcomeScreen';
 import { PoweredOffScreen, ShuttingDownScreen } from './PowerScreen';
 
 /**
@@ -50,7 +50,7 @@ export function BootManager({ children }: { children: ReactNode }) {
   /**
    * Decide the entry point once preferences are known.
    *
-   * A deep link bypasses boot and login entirely. Someone arriving on
+   * A deep link bypasses boot and the welcome screen entirely. Someone arriving on
    * `?app=hotel-734` from a job application asked for a specific thing;
    * making them sit through a startup animation to reach it would be the exact
    * failure this whole design is meant to avoid.
@@ -89,8 +89,8 @@ export function BootManager({ children }: { children: ReactNode }) {
       return <PoweredOffScreen />;
     case 'booting':
       return <BootScreen />;
-    case 'login':
-      return <LoginScreen />;
+    case 'welcome':
+      return <WelcomeScreen />;
     case 'shutting-down':
       return <ShuttingDownScreen />;
     case 'desktop':

@@ -25,7 +25,7 @@
 
 export type SoundId =
   | 'boot'
-  | 'login'
+  | 'welcome'
   | 'window-open'
   | 'window-close'
   | 'window-minimise'
@@ -133,9 +133,9 @@ const boot: SoundDesign = {
 };
 
 /** The same shape, shorter and an octave up: a confirmation, not an overture. */
-const login: SoundDesign = {
-  id: 'login',
-  description: 'Signing in',
+const welcome: SoundDesign = {
+  id: 'welcome',
+  description: 'Entering the desktop',
   layers: [
     { wave: 'sine', from: 523.25, to: 523.25, gain: 0.09, attack: 0.02, release: 0.22 },
     { wave: 'sine', from: 783.99, to: 783.99, gain: 0.07, attack: 0.02, release: 0.26, delay: 0.08 },
@@ -212,7 +212,7 @@ const error: SoundDesign = {
 
 export const SOUNDS: Readonly<Record<SoundId, SoundDesign>> = {
   boot,
-  login,
+  welcome,
   'window-open': windowOpen,
   'window-close': windowClose,
   'window-minimise': windowMinimise,

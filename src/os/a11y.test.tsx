@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import axe, { type Result } from 'axe-core';
 import { Desktop } from '@/os/shell/Desktop';
 import { MobileShell } from '@/os/mobile/MobileShell';
-import { LoginScreen } from '@/os/boot/LoginScreen';
+import { WelcomeScreen } from '@/os/boot/WelcomeScreen';
 import { DesktopGrid } from '@/os/shell/DesktopGrid';
 import { Taskbar } from '@/os/shell/Taskbar';
 import { AboutApp } from '@/apps/AboutApp';
@@ -81,8 +81,8 @@ describe('shells', () => {
     await expectNoViolations(container);
   });
 
-  it('login screen', async () => {
-    const { container } = render(<LoginScreen />);
+  it('welcome screen', async () => {
+    const { container } = render(<WelcomeScreen />);
     await expectNoViolations(container);
   });
 

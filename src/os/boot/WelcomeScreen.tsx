@@ -1,32 +1,23 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-import {
-  Accessibility,
-  ArrowRight,
-  Contrast,
-  Power,
-  Volume2,
-  VolumeX,
-  Wifi,
-} from 'lucide-react';
+import { Accessibility, Contrast, Power, Volume2, VolumeX, Wifi } from 'lucide-react';
 import { Avatar, SosWordmark, Wallpaper } from '@/components/brand';
 import { ProgramIcon } from '@/components/icons';
-import { Badge, Button, GlassPanel, IconButton, TextField } from '@/components/ui';
+import { Badge, Button, GlassPanel, IconButton } from '@/components/ui';
 import { useClock } from '@/lib/hooks/useClock';
 import { getProfile } from '@/lib/content';
-import { DEMO_CREDENTIALS, useSystemStore } from '@/stores/systemStore';
+import { useSystemStore } from '@/stores/systemStore';
 import { usePreferencesStore } from '@/stores/preferencesStore';
 import { useSound } from '@/lib/audio/useSound';
 import { play } from '@/lib/audio/engine';
 
 /**
- * One of the alternative ways in.
+ * One of the two ways in.
  *
  * A native button rather than a glass panel with a click handler: it has to be
  * reachable by Tab, activate on Enter and Space, and announce itself as a
- * button. Those are the routes recruiters actually take, so they are the last
- * place to be clever with markup.
+ * button. These are the only controls on the screen that matter, so they are
+ * the last place to be clever with markup.
  */
 function EntryCard({
   icon,
@@ -43,34 +34,32 @@ function EntryCard({
     <button
       type="button"
       onClick={onSelect}
-      className="sos-glass hover:bg-glass-strong focus-visible:border-accent-400 flex items-center gap-3 rounded-md p-4 text-left transition-colors"
+      className="sos-glass hover:bg-glass-strong focus-visible:border-accent-400 flex items-center gap-4 rounded-md p-5 text-left transition-colors"
     >
-      <ProgramIcon icon={icon} size={32} />
-      <span className="flex flex-col">
-        <span className="text-[13px] font-medium">{title}</span>
-        <span className="text-muted text-[11px]">{description}</span>
+      <span className="shrink-0">
+        <ProgramIcon icon={icon} size={40} />
+      </span>
+      <span className="flex flex-col gap-0.5">
+        <span className="text-[15px] font-medium">{title}</span>
+        <span className="text-muted text-[12px]">{description}</span>
       </span>
     </button>
   );
 }
 
 /**
- * The S-OS login screen.
+ * The S-OS welcome screen: who this is, and two ways in.
  *
- * The governing constraint is that this screen must never be an obstacle. It
- * offers three equivalent ways in — demo credentials, guest, and Recruiter
- * Mode — and the credentials are pre-filled and visible rather than hidden as
- * a puzzle. Nothing here protects anything; every route leads to the same
- * public portfolio.
+ * It used to carry a username and password form, pre-filled with demo
+ * credentials that opened the same desktop as the guest route. The form
+ * protected nothing, pushed the two real choices below it, and told a
+ * recruiter in a hurry that they might need an account.
  */
-export function LoginScreen() {
+export function WelcomeScreen() {
   const profile = getProfile();
   const clock = useClock();
 
   const enterDesktop = useSystemStore((state) => state.enterDesktop);
-  const attemptLogin = useSystemStore((state) => state.attemptLogin);
-  const loginError = useSystemStore((state) => state.loginError);
-  const clearLoginError = useSystemStore((state) => state.clearLoginError);
   const shutdown = useSystemStore((state) => state.shutdown);
   const restart = useSystemStore((state) => state.restart);
 
@@ -85,7 +74,7 @@ export function LoginScreen() {
    * fired from a mount effect on the next screen would simply be dropped.
    */
   const enter = (mode: Parameters<typeof enterDesktop>[0]) => {
-    sound('login');
+    sound('welcome');
     enterDesktop(mode);
   };
   const setSoundEnabled = usePreferencesStore((state) => state.setSoundEnabled);
@@ -93,14 +82,6 @@ export function LoginScreen() {
   const setContrast = usePreferencesStore((state) => state.setContrast);
   const motion = usePreferencesStore((state) => state.motion);
   const setMotion = usePreferencesStore((state) => state.setMotion);
-
-  const [username, setUsername] = useState<string>(DEMO_CREDENTIALS.username);
-  const [password, setPassword] = useState<string>(DEMO_CREDENTIALS.password);
-
-  const onSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    attemptLogin(username, password);
-  };
 
   return (
     <div className="fixed inset-0 z-[10000] overflow-auto">
@@ -123,7 +104,7 @@ export function LoginScreen() {
         </header>
 
         <main className="flex flex-1 items-center justify-center px-5 py-8">
-          <div className="flex w-full max-w-lg flex-col gap-4">
+          <div className="flex w-full max-w-xl flex-col gap-4">
             <GlassPanel tone="strong" className="flex flex-col items-center gap-5 p-7">
               {/* The first thing anyone sees. Decorative, because the name
                   is announced directly beneath it. */}
@@ -138,55 +119,10 @@ export function LoginScreen() {
                   {profile.location}
                 </Badge>
               </div>
-
-              <form onSubmit={onSubmit} className="flex w-full flex-col gap-3">
-                <TextField
-                  label="Username"
-                  value={username}
-                  autoComplete="off"
-                  onChange={(event) => {
-                    setUsername(event.target.value);
-                    clearLoginError();
-                  }}
-                />
-                <TextField
-                  label="Password"
-                  type="password"
-                  value={password}
-                  autoComplete="off"
-                  {...(loginError === null ? {} : { error: loginError })}
-                  onChange={(event) => {
-                    setPassword(event.target.value);
-                    clearLoginError();
-                  }}
-                />
-
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  block
-                  iconEnd={<ArrowRight size={15} />}
-                >
-                  Sign in
-                </Button>
-
-                <p className="text-disabled text-center text-[11px]">
-                  Demo credentials are filled in for you:{' '}
-                  <span className="font-mono">{DEMO_CREDENTIALS.username}</span> /{' '}
-                  <span className="font-mono">{DEMO_CREDENTIALS.password}</span>
-                </p>
-              </form>
             </GlassPanel>
 
-            {/* The two routes that matter most, given equal visual weight to
-                the sign-in form rather than being tucked underneath it.
-
-                The descriptions say what each one ARRANGES, not what it
-                grants, because neither grants anything. "Continue as Guest"
-                reads like the modest option and people pick it out of
-                politeness, so it has to be clear that it is the longer way
-                round rather than the lesser one — and Settings can undo
+            {/* The descriptions say what each one ARRANGES, not what it
+                grants, because neither grants anything. Settings can undo
                 either choice in a click. */}
             <div className="grid gap-3 sm:grid-cols-2">
               <EntryCard

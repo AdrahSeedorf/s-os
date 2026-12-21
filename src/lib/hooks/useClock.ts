@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 
 /**
- * The system clock, shared by the login screen and the taskbar tray.
+ * The system clock, shared by the welcome screen and the taskbar tray.
  *
  * Implemented as one module-level store rather than a timer per component, for
  * two reasons. The tray clock is mounted for the entire session, so its cost

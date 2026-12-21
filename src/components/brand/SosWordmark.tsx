@@ -5,7 +5,7 @@ import { SosMark } from './SosMark';
 export interface SosWordmarkProps {
   size?: 'sm' | 'md' | 'lg';
   /** Adds "Seedorf Operating System" beneath the name. Used on the boot and
-   *  login screens, where the expansion is worth the vertical space. */
+   *  welcome screens, where the expansion is worth the vertical space. */
   showFullName?: boolean;
   className?: string;
 }

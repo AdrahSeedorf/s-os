@@ -67,7 +67,7 @@ export function BootScreen() {
       ref={containerRef}
       tabIndex={-1}
       className="bg-void fixed inset-0 z-[10000] flex flex-col items-center justify-center outline-none"
-      // The sequence is decorative; the meaningful announcement is the login
+      // The sequence is decorative; the meaningful announcement is the welcome
       // screen that follows. Reading six progress lines to a screen-reader
       // user before the actual content would be noise.
       aria-hidden="true"

@@ -35,7 +35,7 @@ export function SettingsApp() {
   const reset = usePreferencesStore((state) => state.reset);
 
   // Audience lives in the session store, not in preferences: it is answered at
-  // the login screen on every visit, so persisting it for a year would mean a
+  // the welcome screen on every visit, so persisting it for a year would mean a
   // stale answer outranking the one just given.
   const session = useSystemStore((state) => state.session);
   const setSession = useSystemStore((state) => state.setSession);
@@ -107,7 +107,7 @@ export function SettingsApp() {
               <p className="text-[13px] font-medium">System sounds</p>
               <p className="text-muted text-[11.5px]">
                 {soundEnabled
-                  ? 'On for windows, buttons and the sign-in chime.'
+                  ? 'On for windows, buttons and the welcome chime.'
                   : 'Off. Sound is off by default, and stays off until you ask for it.'}
               </p>
             </div>

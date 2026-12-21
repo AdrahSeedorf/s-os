@@ -8,8 +8,8 @@ import { useUrlSync } from './useUrlSync';
 /**
  * Picks the shell that suits the viewport.
  *
- * Boot and login are shared — they work at any size and are the same
- * experience either way. Only what happens after login differs, because
+ * Boot and welcome are shared — they work at any size and are the same
+ * experience either way. Only what happens after that differs, because
  * overlapping draggable windows are unusable on a phone and a dock is
  * pointless on a desktop.
  *

@@ -23,13 +23,13 @@ export const sOs: Project = {
     'A browser-based desktop operating system that is my portfolio: a window manager, filesystem and terminal that hold everything else.',
 
   overview:
-    'S-OS is a fictional desktop operating system built with Next.js and TypeScript. Visitors boot it, log in, and explore my work as installed programs, documents and system information. Underneath the metaphor are real primitives: a window manager with independent lifecycle and focus handling, a virtual filesystem traversed by both the file explorer and the terminal, a command interpreter, and a search index, all reading from a single typed content model.',
+    'S-OS is a fictional desktop operating system built with Next.js and TypeScript. Visitors boot it, choose why they came, and explore my work as installed programs, documents and system information. Underneath the metaphor are real primitives: a window manager with independent lifecycle and focus handling, a virtual filesystem traversed by both the file explorer and the terminal, a command interpreter, and a search index, all reading from a single typed content model.',
 
   problem:
     'A conventional portfolio asks a reviewer to take claims about engineering ability on trust: a grid of project cards demonstrates that I can style a page, not that I can design a system. I wanted the portfolio itself to be the evidence, without making the career information any harder to find.',
 
   solution:
-    'I built the portfolio as an operating system, then added a deliberate escape hatch. Recruiter Mode, reachable from the login screen, the desktop and the Start menu, presents the professional summary in one clean window; every project also exists as a server-rendered, indexable URL that can be shared directly. The creative layer never gates the professional layer. A reviewer who wants the resume in ten seconds gets it, and a reviewer who wants to explore can.',
+    'I built the portfolio as an operating system, then added a deliberate escape hatch. Recruiter Mode, reachable from the welcome screen, the desktop and the Start menu, presents the professional summary in one clean window; every project also exists as a server-rendered, indexable URL that can be shared directly. The creative layer never gates the professional layer. A reviewer who wants the resume in ten seconds gets it, and a reviewer who wants to explore can.',
 
   role: 'Sole designer and developer: product definition, visual design system, architecture, implementation, accessibility and deployment.',
 
@@ -49,7 +49,7 @@ export const sOs: Project = {
 
   features: [
     'Window manager: open, close, minimise, maximise, restore, focus, drag and resize, with correct z-ordering across multiple simultaneous windows',
-    'Boot sequence and simulated login with two entry paths (the shortlist for someone hiring, the whole system for someone looking around), switchable later from Settings',
+    'Boot sequence and a welcome screen with two entry paths (the shortlist for someone hiring, the whole system for someone looking around), switchable later from Settings',
     'Virtual filesystem shared by File Explorer, My Computer, the Start menu and the terminal',
     'Interactive terminal with a registered command table, history and tab completion',
     'Unified search across projects, applications, skills and documents',

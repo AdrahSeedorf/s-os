@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { DEMO_CREDENTIALS, resetSystemStore, useSystemStore } from './systemStore';
+import { resetSystemStore, useSystemStore } from './systemStore';
 import { BOOT_BUDGET_MS, QUICK_BOOT_BUDGET_MS, bootLines } from '@/os/boot/bootSequence';
 
 const state = () => useSystemStore.getState();
@@ -14,12 +14,12 @@ describe('session lifecycle', () => {
     expect(state().session).toBeNull();
   });
 
-  it('runs off → booting → login → desktop', () => {
+  it('runs off → booting → welcome → desktop', () => {
     state().powerOn();
     expect(state().phase).toBe('booting');
 
     state().completeBoot();
-    expect(state().phase).toBe('login');
+    expect(state().phase).toBe('welcome');
 
     state().enterDesktop('guest');
     expect(state().phase).toBe('desktop');
@@ -31,13 +31,13 @@ describe('session lifecycle', () => {
     expect(state().quickBoot).toBe(true);
   });
 
-  it('returns to login on log off, keeping the system on', () => {
+  it('returns to welcome on log off, keeping the system on', () => {
     state().powerOn();
     state().completeBoot();
     state().enterDesktop('guest');
     state().logOff();
 
-    expect(state().phase).toBe('login');
+    expect(state().phase).toBe('welcome');
     expect(state().session).toBeNull();
   });
 
@@ -77,13 +77,13 @@ describe('guarded transitions', () => {
     expect(state().phase).toBe('booting');
   });
 
-  it('skips boot straight to login', () => {
+  it('skips boot straight to welcome', () => {
     state().powerOn();
     state().skipBoot();
-    expect(state().phase).toBe('login');
+    expect(state().phase).toBe('welcome');
   });
 
-  it('does not let skipBoot drag a running desktop back to login', () => {
+  it('does not let skipBoot drag a running desktop back to welcome', () => {
     state().powerOn();
     state().completeBoot();
     state().enterDesktop('guest');
@@ -94,30 +94,6 @@ describe('guarded transitions', () => {
 });
 
 describe('entry paths', () => {
-  it('accepts the demo credentials', () => {
-    state().powerOn();
-    state().completeBoot();
-
-    const result = state().attemptLogin(DEMO_CREDENTIALS.username, DEMO_CREDENTIALS.password);
-
-    expect(result).toBe(true);
-    expect(state().phase).toBe('desktop');
-    // Signing in is a flag, not a third kind of session. It changes the badge
-    // and nothing about what the shell shows.
-    expect(state().session).toBe('guest');
-    expect(state().signedIn).toBe(true);
-    expect(state().loginError).toBeNull();
-  });
-
-  it('clears the signed-in flag on log off, so the next visitor starts clean', () => {
-    state().powerOn();
-    state().completeBoot();
-    state().attemptLogin(DEMO_CREDENTIALS.username, DEMO_CREDENTIALS.password);
-    state().logOff();
-
-    expect(state().signedIn).toBe(false);
-  });
-
   it('switches audience in place, without queueing a window over what is open', () => {
     state().powerOn();
     state().completeBoot();
@@ -131,31 +107,6 @@ describe('entry paths', () => {
     // Entering AS a recruiter opens Recruiter Mode; correcting yourself to one
     // must not, or the fix is more disruptive than the mistake.
     expect(state().pendingAppId).toBeNull();
-  });
-
-  it('is forgiving about username case and whitespace', () => {
-    state().powerOn();
-    state().completeBoot();
-    expect(state().attemptLogin('  GUEST ', DEMO_CREDENTIALS.password)).toBe(true);
-  });
-
-  it('reports a wrong password without leaving the login screen', () => {
-    state().powerOn();
-    state().completeBoot();
-
-    const result = state().attemptLogin(DEMO_CREDENTIALS.username, 'wrong');
-
-    expect(result).toBe(false);
-    expect(state().phase).toBe('login');
-    expect(state().loginError).not.toBeNull();
-  });
-
-  it('clears the error once the visitor edits the form', () => {
-    state().attemptLogin('nobody', 'nothing');
-    expect(state().loginError).not.toBeNull();
-
-    state().clearLoginError();
-    expect(state().loginError).toBeNull();
   });
 
   it('queues Recruiter Mode when entered by that route', () => {

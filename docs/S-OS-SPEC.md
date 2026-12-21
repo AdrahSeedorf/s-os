@@ -177,17 +177,17 @@ Microsoft's sounds, icons, wallpapers and the Start orb are copyrighted. Shippin
 | Motion  | 120–220ms, cubic-bezier ease-out. Windows scale from 96% with opacity. Nothing bounces                                                                         |
 | Voice   | System messages are dry and technical with occasional dryness. Never jokey                                                                                     |
 
-### 4.2 The three entry paths
+### 4.2 The two entry paths
 
 ```
-                      ┌─ Recruiter Mode ──► Professional overview, fast track
-Land ─► Boot ─► Login ─┼─ Continue as Guest ──► Full desktop
-                      └─ Demo credentials ──► Full desktop (+ small easter egg)
+                         ┌─ Here to hire ──► Recruiter Mode, professional overview, fast track
+Land ─► Boot ─► Welcome ─┤
+                         └─ Look around ──► Full desktop
 
-Deep link (/recruiter, /?app=x) ─────────────► Skips boot and login entirely
+Deep link (/recruiter, /?app=x) ─────────────► Skips boot and welcome entirely
 ```
 
-Demo credentials are displayed on the login screen itself, pre-filled and visible. Hiding them is a puzzle nobody has agreed to solve.
+The original design also had a sign-in form with demo credentials. It was removed after launch: it protected nothing and pushed the two real choices below it.
 
 ### 4.3 Application catalogue
 
@@ -281,7 +281,7 @@ src/
 │   ├── api/contact/route.ts
 │   └── opengraph-image.tsx
 ├── os/                             The operating system
-│   ├── boot/                       BootManager, BootScreen, LoginScreen
+│   ├── boot/                       BootManager, BootScreen, WelcomeScreen
 │   ├── shell/                      Desktop, DesktopGrid, Taskbar, StartMenu, SystemTray
 │   ├── window/                     WindowManager, OSWindow, chrome, drag & resize hooks
 │   ├── mobile/                     MobileShell, AppGrid, Dock, LockScreen
