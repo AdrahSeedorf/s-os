@@ -39,7 +39,6 @@ import {
   AdrahGlyph,
   CapstoneGlyph,
   EvNetworkGlyph,
-  FinalLevelGlyph,
   Hotel734Glyph,
   LibraryGlyph,
   NineBoardGlyph,
@@ -63,7 +62,6 @@ export const iconRegistry: Readonly<Record<string, ComponentType<GlyphProps>>> =
   // Projects
   sos: SosProjectGlyph,
   capstone: CapstoneGlyph,
-  'final-level': FinalLevelGlyph,
   'hotel-734': Hotel734Glyph,
   adrah: AdrahGlyph,
   'adrah-farms': AdrahFarmsGlyph,

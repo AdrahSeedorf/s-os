@@ -1,7 +1,7 @@
 import type { Project } from '@/types/content';
 
 /**
- * Adrah — the V2 platform Final Level hands off to.
+ * Adrah.
  *
  * Built as Hidden Truths, renamed and launched at adrah.app on 16 December
  * 2026. The repository folder and package keep the old name on purpose, so
@@ -32,7 +32,7 @@ export const adrah: Project = {
     'A private app for couples and friends to plan dates and keep memories, where the database decides who sees what.',
 
   overview:
-    'Adrah started as the second half of Final Level, under the name Hidden Truths, and became its own product, live at adrah.app. A space is a couple or a group of friends, and one account can belong to several. Inside a space you plan dates and outings, generate ideas grounded in real places, vote on them, find a day that suits everyone, split the cost, capture photos and video while the date is running, and keep the result as a memory on a shared timeline. Around 37,000 lines of TypeScript across 273 files and 35 screens, 5,000 lines of SQL across 32 migrations, and 417 unit tests plus twelve SQL suites that run against the real access policies.',
+    'Adrah started under the name Hidden Truths and is now live at adrah.app. A space is a couple or a group of friends, and one account can belong to several. Inside a space you plan dates and outings, generate ideas grounded in real places, vote on them, find a day that suits everyone, split the cost, capture photos and video while the date is running, and keep the result as a memory on a shared timeline. Around 37,000 lines of TypeScript across 273 files and 35 screens, 5,000 lines of SQL across 32 migrations, and 417 unit tests plus twelve SQL suites that run against the real access policies.',
 
   problem:
     'Everything the app holds is private by nature: photographs of two people’s life, letters meant to be read years later, and where each of them lives. The realistic threat is not a determined attacker. It is a forwarded join link, a shared laptop, and an AI bill nobody was watching. An interface that hides a button does nothing about any of them.',
@@ -112,7 +112,7 @@ export const adrah: Project = {
 
   buildLog: {
     done: [
-      'Supabase foundation, magic-link authentication and the handoff from Final Level',
+      'Supabase foundation, magic-link authentication and the first screens',
       'Couples, onboarding, memories with media, letters with a database-enforced unlock, the timeline and long-distance mode',
       'Spaces for groups of friends, join links, member removal and the account boundary',
       'AI date ideas, the date lifecycle, group plans with votes, day polls, bring lists and cost splitting',

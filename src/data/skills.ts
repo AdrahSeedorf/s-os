@@ -115,7 +115,7 @@ export const skills: readonly Skill[] = [
     name: 'Framer Motion',
     category: 'frontend',
     level: 'working-knowledge',
-    note: 'Screen transitions and cinematic sequencing in Final Level.',
+    note: 'The letter-opening animation and draggable photo viewer in Adrah, with reduced-motion preferences respected.',
   },
 
   // --- Backend -----------------------------------------------------------

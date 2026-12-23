@@ -68,24 +68,6 @@ export function CapstoneGlyph(props: GlyphProps) {
   );
 }
 
-/** Final Level — a dated keepsake, sealed with a heart. */
-export function FinalLevelGlyph(props: GlyphProps) {
-  return (
-    <IconFrame {...props}>
-      <rect x="2.5" y="5" width="19" height="15.5" rx="2.4" fill={ink.base} />
-      <rect x="2.5" y="5" width="19" height="4" rx="2.4" fill={ink.deep} />
-      <g fill={ink.tint} opacity="0.9">
-        <rect x="6.6" y="3.2" width="1.7" height="3.6" rx="0.85" />
-        <rect x="15.7" y="3.2" width="1.7" height="3.6" rx="0.85" />
-      </g>
-      <path
-        d="M12 18.2c-3-2-4.6-3.6-4.6-5.4A2.4 2.4 0 0 1 12 11.3a2.4 2.4 0 0 1 4.6 1.5c0 1.8-1.6 3.4-4.6 5.4z"
-        fill={ink.tint}
-      />
-    </IconFrame>
-  );
-}
-
 /** 734 — a hotel block with a lit reception floor. */
 export function Hotel734Glyph(props: GlyphProps) {
   return (
